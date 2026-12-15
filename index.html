@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
-<title>香港今日</title>
+<title>FFFKKK</title>
 <script id="hatch-space-target">
   (() => {
     const params = new URLSearchParams(location.hash.slice(1));
@@ -138,6 +138,72 @@
     .badge{width:64px;font-size:18px}.eta-next{font-size:21px}
     .dest{font-size:16px}.top-right{margin-left:0}
   }
+  /* added cards */
+  .wide-card{grid-column:1/-1}
+  .ms-count{margin-top:8px;font-size:16px;font-weight:700;color:var(--amber);
+    font-variant-numeric:tabular-nums}
+  .fnd-list{list-style:none;margin:0;padding:0}
+  .fnd{display:flex;align-items:center;gap:12px;padding:10px 2px;border-top:1px solid var(--line)}
+  .fnd:first-child{border-top:none}
+  .fnd .d{flex:none;width:104px;font-weight:700;font-size:15px}
+  .fnd .d .wk{color:var(--sub);font-weight:500;font-size:13px}
+  .fnd .t{flex:none;width:96px;font-weight:900;font-variant-numeric:tabular-nums}
+  .fnd .w{flex:1;color:var(--sub);font-size:14px;line-height:1.5;min-width:0}
+  .fnd .psr{flex:none;font-size:13px;color:var(--eta);font-weight:700;white-space:nowrap}
+  @media(max-width:560px){.fnd{flex-wrap:wrap;gap:4px 10px}.fnd .w{flex-basis:100%}}
+  .traffic-lines{display:flex;flex-wrap:wrap;gap:8px}
+  .line-chip{border:1px solid var(--line);border-radius:999px;padding:7px 13px;
+    font-size:14px;font-weight:700;background:var(--bg)}
+  .line-chip .st{font-weight:500;color:var(--good);margin-left:6px}
+  .line-chip.delay{border-color:var(--kmb);background:var(--kmb-soft)}
+  .line-chip.delay .st{color:var(--kmb);font-weight:900}
+  .line-chip.unknown .st{color:var(--sub)}
+  .traffic-link{display:inline-block;margin-top:14px;font-weight:700;color:var(--eta);
+    text-decoration:none;padding:6px 0;min-height:36px}
+  .eng-sent{font-size:24px;font-weight:900;line-height:1.4}
+  .eng-chunk{margin-top:10px;font-size:16px;color:var(--eta);font-weight:700;line-height:1.6}
+  .eng-mean{margin-top:8px;font-size:15px;line-height:1.7}
+  .eng-tip{margin-top:10px;font-size:13px;color:var(--sub);line-height:1.6}
+  .sc-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+  @media(max-width:480px){.sc-grid{grid-template-columns:repeat(5,1fr);gap:7px}}
+  .sc-tile{font:inherit;cursor:pointer;background:var(--bg);border:1px solid var(--line);
+    border-radius:14px;padding:12px 4px 10px;text-align:center;color:var(--ink);min-height:92px}
+  .sc-tile .ch{font-size:34px;font-weight:900;line-height:1.15}
+  .sc-tile .jp{font-size:12px;color:var(--sub);margin-top:2px}
+  .sc-tile .code{font-size:14px;font-weight:900;color:var(--amber);margin-top:4px;
+    font-variant-numeric:tabular-nums;visibility:hidden}
+  .sc-tile.open{border-color:var(--amber);background:var(--amber-soft)}
+  .sc-tile.open .code{visibility:visible}
+  .sc-progress{margin-top:12px;font-size:14px;color:var(--sub)}
+  .sc-progress b{color:var(--ink)}
+  .big-num{font-size:52px;font-weight:900;line-height:1.05;font-variant-numeric:tabular-nums}
+  .big-num .unit{font-size:18px;color:var(--sub);font-weight:700}
+  .cups{display:flex;gap:6px;margin:14px 0 4px;flex-wrap:wrap}
+  .cup{width:26px;height:34px;border:2px solid var(--eta);border-radius:4px 4px 10px 10px;
+    position:relative;overflow:hidden;background:var(--card)}
+  .cup.full::after{content:"";position:absolute;left:0;right:0;bottom:0;height:78%;
+    background:var(--eta);opacity:.75}
+  .btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;align-items:center}
+  .act-btn{font:inherit;font-size:15px;font-weight:700;color:var(--ink);background:var(--bg);
+    border:1px solid var(--line);border-radius:999px;padding:10px 18px;cursor:pointer;min-height:44px}
+  .act-btn.primary{background:var(--amber);border-color:var(--amber);color:#1a1200}
+  .act-btn:active{opacity:.75}
+  .act-btn[disabled]{opacity:.5;cursor:default}
+  .mini-note{font-size:13px;color:var(--sub);line-height:1.65;margin-top:12px}
+  .remind-line{margin-top:12px;font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
+  .remind-line.due{color:var(--eta)}
+  select.act-btn{appearance:none;-webkit-appearance:none}
+  .pomo-mode{font-size:15px;font-weight:700;color:var(--amber)}
+  .holiday-next{font-size:22px;font-weight:900;line-height:1.4}
+  .holiday-days{font-size:52px;font-weight:900;line-height:1.05;font-variant-numeric:tabular-nums}
+  .holiday-days .unit{font-size:18px;color:var(--sub);font-weight:700}
+  .holiday-list{margin-top:12px;border-top:1px solid var(--line)}
+  .ai-wall{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media(max-width:480px){.ai-wall{grid-template-columns:1fr}}
+  .ai-link{display:block;text-decoration:none;color:var(--ink);background:var(--bg);
+    border:1px solid var(--line);border-radius:14px;padding:14px 16px;min-height:44px}
+  .ai-link .name{font-size:17px;font-weight:900}
+  .ai-link .desc{font-size:13px;color:var(--sub);margin-top:3px;line-height:1.55}
   /* widget */
   #widget{display:none}
   html[data-hatch-view="widget"] body{background:transparent}
@@ -160,7 +226,7 @@
 </head>
 <body>
 
-<section id="widget" aria-label="香港今日小工具">
+<section id="widget" aria-label="FFFKKK小工具">
   <div class="w-temp" id="wTemp">--°C</div>
   <div class="w-cond" id="wCond">載入天氣中…</div>
   <div class="w-ms" id="wMs">六合彩載入中…</div>
@@ -169,7 +235,7 @@
 
 <main class="wrap">
   <div class="topbar">
-    <div class="date" id="dateLine">香港今日</div>
+    <div class="date" id="dateLine">FFFKKK</div>
     <div class="top-right">
       <div class="snapshot" id="livePill"><span class="live-dot"></span>載入即時資料中…</div>
       <button class="refresh-btn" id="refreshBtn" type="button">重新整理</button>
@@ -204,6 +270,7 @@
       <div id="msBody">
         <div class="ms-jackpot">估計頭獎基金（$10 一注獨中）</div>
         <div class="ms-amount" id="msAmount"><span class="cur">HK$</span> —</div>
+        <div class="ms-count" id="msCount"></div>
         <div class="ms-rows" id="msRows"></div>
         <div class="ms-prev" id="msPrev"></div>
         <div class="balls" id="msBalls"></div>
@@ -218,11 +285,110 @@
       <ul class="bus-list" id="busList"></ul>
       <div class="status-line" id="busStatus"></div>
     </section>
+
+    <!-- 明日同9日天氣 -->
+    <section class="card wide-card" aria-label="九天天氣預報">
+      <h2><span class="dot"></span>明日同 9 日天氣<span class="src-time" id="fndTime"></span></h2>
+      <ul class="fnd-list" id="fndList"><li class="fnd"><span class="w">載入中…</span></li></ul>
+      <div class="status-line" id="fndStatus"></div>
+    </section>
+
+    <!-- 交通消息 -->
+    <section class="card wide-card" aria-label="交通消息">
+      <h2><span class="dot"></span>交通消息 · 港鐵<span class="src-time" id="trafficTime"></span></h2>
+      <div class="traffic-lines" id="trafficLines"></div>
+      <p class="mini-note">港鐵延誤標記來自港鐵即時列車資料，每 5 分鐘更新。隧道擠塞睇運輸署行車時間指標（主要道路同過海隧道估計行車時間，每 2 分鐘更新）：</p>
+      <a class="traffic-link" href="https://data.gov.hk/en-data/dataset/hk-td-sm_8-journey-time-indicators-v2" target="_blank" rel="noopener">運輸署行車時間指標（隧道）→</a>
+      <div class="status-line" id="trafficStatus"></div>
+    </section>
+
+    <!-- 每日英文一句 -->
+    <section class="card" aria-label="每日英文一句">
+      <h2><span class="dot"></span>每日英文一句<span class="src-time" id="engDate"></span></h2>
+      <div class="eng-sent" id="engSent"></div>
+      <div class="eng-chunk" id="engChunk"></div>
+      <p class="eng-mean" id="engMean"></p>
+      <p class="eng-tip" id="engTip"></p>
+    </section>
+
+    <!-- 速成十字挑戰 -->
+    <section class="card" aria-label="速成十字挑戰">
+      <h2><span class="dot"></span>速成十字挑戰<span class="src-time" id="scDate"></span></h2>
+      <p class="bus-note">每日 10 個字，先喺心入面諗速成碼（倉頡首尾兩碼），撳個字揭曉。</p>
+      <div class="sc-grid" id="scGrid"></div>
+      <div class="sc-progress" id="scProgress"></div>
+    </section>
+
+    <!-- 飲水提醒 -->
+    <section class="card" aria-label="飲水提醒">
+      <h2><span class="dot"></span>飲水提醒</h2>
+      <div class="big-num"><span id="waterCount">0</span><span class="unit"> / 8 杯（約 250ml 一杯）</span></div>
+      <div class="cups" id="waterCups" aria-hidden="true"></div>
+      <div class="btn-row">
+        <button class="act-btn primary" id="waterAdd" type="button">飲咗一杯</button>
+        <button class="act-btn" id="waterUndo" type="button">減一杯</button>
+        <button class="act-btn" id="waterReset" type="button">歸零</button>
+      </div>
+      <div class="btn-row">
+        <label for="waterInterval" style="font-size:14px;color:var(--sub)">提醒間隔</label>
+        <select class="act-btn" id="waterInterval">
+          <option value="30">30 分鐘</option>
+          <option value="45" selected>45 分鐘</option>
+          <option value="60">60 分鐘</option>
+        </select>
+        <button class="act-btn" id="waterRemindBtn" type="button">開提醒</button>
+      </div>
+      <div class="remind-line" id="waterRemindLine"></div>
+      <p class="mini-note">杯數同提醒只喺今次開頁期間計，閂頁就歸零；提醒到時會響一聲，頁面要開住先聽到。</p>
+    </section>
+
+    <!-- 番茄鐘 -->
+    <section class="card" aria-label="番茄鐘專注計時">
+      <h2><span class="dot"></span>番茄鐘專注計時</h2>
+      <div class="pomo-mode" id="pomoMode">專注 25 分鐘</div>
+      <div class="big-num" id="pomoTime">25:00</div>
+      <div class="btn-row">
+        <button class="act-btn primary" id="pomoToggle" type="button">開始</button>
+        <button class="act-btn" id="pomoReset" type="button">重設</button>
+        <button class="act-btn" id="pomoSkip" type="button">跳去休息</button>
+      </div>
+      <p class="mini-note" id="pomoCount">今次開頁完成咗 0 個番茄。專注完自動轉 5 分鐘休息，響聲提示。</p>
+    </section>
+
+    <!-- 公眾假期倒數 -->
+    <section class="card" aria-label="下一個公眾假期">
+      <h2><span class="dot"></span>下一個公眾假期</h2>
+      <div class="holiday-next" id="holidayName">—</div>
+      <div class="holiday-days" id="holidayDays">—</div>
+      <div class="holiday-list ms-rows" id="holidayList"></div>
+      <p class="mini-note">假期清單來自政府 1823 公眾假期資料（2026 年 12 月 15 日攞）。</p>
+    </section>
+
+    <!-- AI 新聞連結牆 -->
+    <section class="card" aria-label="AI 新聞連結牆">
+      <h2><span class="dot"></span>AI 新聞連結牆</h2>
+      <div class="ai-wall">
+        <a class="ai-link" href="https://news.ycombinator.com/show" target="_blank" rel="noopener">
+          <div class="name">Hacker News</div>
+          <div class="desc">工程師社群熱話，AI 工具同開源項目討論</div></a>
+        <a class="ai-link" href="https://github.com/trending" target="_blank" rel="noopener">
+          <div class="name">GitHub Trending</div>
+          <div class="desc">今日最熱門開源項目，睇緊邊啲 AI 工具升得最快</div></a>
+        <a class="ai-link" href="https://www.producthunt.com" target="_blank" rel="noopener">
+          <div class="name">Product Hunt</div>
+          <div class="desc">每日新產品排行榜，新 AI App 第一手</div></a>
+        <a class="ai-link" href="https://tldr.tech" target="_blank" rel="noopener">
+          <div class="name">TLDR</div>
+          <div class="desc">每日科技簡訊，幾分鐘睇晒 AI 同科技重點</div></a>
+      </div>
+    </section>
   </div>
 
   <footer>
     資料來源：天氣 — 香港天文台開放數據，<a href="https://my.weather.gov.hk/tc/wxinfo/currwx/fnd.htm?tablenote=true" target="_blank" rel="noopener">九天天氣預報</a>；
     巴士 — 九巴、城巴開放數據，<a href="https://www.citybus.com.hk/en/uploadedFiles/app_guide/tc.html" target="_blank" rel="noopener">城巴 App 即時抵站查詢</a>；
+    港鐵 — 港鐵即時列車資料；隧道行車時間 — 運輸署開放數據；
+    公眾假期 — 政府 1823；
     六合彩 — 香港賽馬會，一切以馬會公布為準。未滿18歲人士不得投注。<br />
     本頁網址：<a href="https://fff05kkk.github.io/FFFKKK-today/" target="_blank" rel="noopener">https://fff05kkk.github.io/FFFKKK-today/</a>
   </footer>
@@ -368,6 +534,9 @@
           $("wxTmr").textContent = tmr.forecastMintemp.value + "–" + tmr.forecastMaxtemp.value + "°C";
           $("wxTmrLabel").textContent = "明日（" + (tmr.week || "") + "）";
         }
+        renderFnd(by.fnd.data.weatherForecast || []);
+      } else {
+        showStatus($("fndStatus"), "9 日預報暫時攞唔到，請稍後再試。");
       }
       if (by.warnsum.ok){
         var names = Object.keys(by.warnsum.data || {}).map(function(k){
@@ -457,6 +626,8 @@
           return '<div class="ms-row"><span class="k">' + esc(r[0]) +
             '</span><span class="v">' + esc(r[1]) + "</span></div>";
         }).join("");
+        nextDrawYmd = drawYmd;
+        renderMsCount();
         var wan = Number(pool.derivedFirstPrizeDiv);
         $("wMs").innerHTML = label + "六合彩頭獎 <b>$" +
           esc(isFinite(wan) ? Math.round(wan / 10000).toLocaleString("en-HK") : "—") + "萬</b>" +
@@ -590,6 +761,349 @@
     });
   }
 
+  /* ---------- 9-day forecast ---------- */
+  function renderFnd(list){
+    if (!list.length){
+      showStatus($("fndStatus"), "9 日預報暫時攞唔到，請稍後再試。");
+      return;
+    }
+    showStatus($("fndStatus"), "");
+    $("fndTime").textContent = "更新 " + fmtTime(new Date());
+    $("fndList").innerHTML = list.slice(0, 9).map(function(d, i){
+      var ds = String(d.forecastDate || "");
+      var label = ds.length === 8 ? Number(ds.slice(4, 6)) + "月" + Number(ds.slice(6, 8)) + "日" : "";
+      var temps = (d.forecastMintemp && d.forecastMaxtemp) ?
+        d.forecastMintemp.value + "–" + d.forecastMaxtemp.value + "°C" : "—";
+      return '<li class="fnd"><span class="d">' + esc(label) +
+        ' <span class="wk">' + esc(i === 0 ? "明日 · " + (d.week || "") : (d.week || "")) + "</span></span>" +
+        '<span class="t">' + esc(temps) + "</span>" +
+        '<span class="w">' + esc(d.forecastWeather || "") + "</span>" +
+        (d.PSR ? '<span class="psr">降雨 ' + esc(d.PSR) + "</span>" : "") + "</li>";
+    }).join("");
+  }
+
+  /* ---------- Mark Six countdown ---------- */
+  var nextDrawYmd = null;
+  function renderMsCount(){
+    var el = $("msCount");
+    if (!nextDrawYmd){ el.textContent = ""; return; }
+    var target = new Date(nextDrawYmd + "T21:30:00+08:00").getTime();
+    var diff = target - Date.now();
+    if (diff <= 0){
+      el.textContent = "今期攪珠時間已到，等馬會公布結果";
+      return;
+    }
+    var s = Math.floor(diff / 1000);
+    var days = Math.floor(s / 86400);
+    var hh = Math.floor(s % 86400 / 3600), mm = Math.floor(s % 3600 / 60), ss = s % 60;
+    function pad(n){ return String(n).padStart(2, "0"); }
+    el.textContent = "距離開獎 " + (days ? days + " 日 " : "") +
+      pad(hh) + ":" + pad(mm) + ":" + pad(ss);
+  }
+
+  /* ---------- traffic: MTR delay flags ---------- */
+  var MTR_LINES = [
+    { code: "TWL", name: "荃灣線", sta: "CEN" }, { code: "ISL", name: "港島線", sta: "CEN" },
+    { code: "KTL", name: "觀塘線", sta: "YMT" }, { code: "TKL", name: "將軍澳線", sta: "TIK" },
+    { code: "EAL", name: "東鐵線", sta: "HUH" }, { code: "TML", name: "屯馬線", sta: "HUH" },
+    { code: "SIL", name: "南港島線", sta: "ADM" }, { code: "TCL", name: "東涌線", sta: "HOK" },
+    { code: "AEL", name: "機場快線", sta: "HOK" }, { code: "DRL", name: "迪士尼線", sta: "SUN" }
+  ];
+  var trafficState = MTR_LINES.map(function(){ return "loading"; });
+  function renderTraffic(){
+    $("trafficLines").innerHTML = MTR_LINES.map(function(l, i){
+      var st = trafficState[i];
+      var label = st === "delay" ? "有延誤" : st === "ok" ? "正常" :
+        st === "loading" ? "載入中" : "攞唔到";
+      var cls = st === "delay" ? "line-chip delay" : st === "ok" ? "line-chip" : "line-chip unknown";
+      return '<span class="' + cls + '">' + esc(l.name) +
+        '<span class="st">' + label + "</span></span>";
+    }).join("");
+  }
+  var trafficLoading = false;
+  function loadTraffic(){
+    if (trafficLoading || isWidget) return Promise.resolve();
+    trafficLoading = true;
+    var jobs = MTR_LINES.map(function(l, i){
+      return fetchJson("https://rt.data.gov.hk/v1/transport/mtr/getSchedule.php?line=" +
+        l.code + "&sta=" + l.sta + "&lang=TC").then(function(res){
+        trafficState[i] = (res && res.isdelay === "Y") ? "delay" : "ok";
+        return true;
+      }, function(){
+        if (trafficState[i] === "loading") trafficState[i] = "error";
+        return false;
+      });
+    });
+    return Promise.all(jobs).then(function(results){
+      trafficLoading = false;
+      var ok = results.filter(Boolean).length;
+      if (ok > 0) $("trafficTime").textContent = "更新 " + fmtTime(new Date());
+      showStatus($("trafficStatus"), ok === 0 ?
+        "港鐵即時資料暫時攞唔到，請稍後再試，或留意港鐵公布。" :
+        ok < MTR_LINES.length ? "部分路線暫時攞唔到即時資料，其餘照常顯示。" : "");
+      renderTraffic();
+    });
+  }
+
+  /* ---------- daily English sentence ---------- */
+  var ENG = [
+    ["Good morning, welcome to our hotel. How may I help you?", "Good morning / welcome to our hotel / How may I help you?", "早晨，歡迎嚟到我哋酒店。有咩可以幫到你？", "接待客人開場白，笑住講，語速放慢。"],
+    ["May I have your passport and booking confirmation, please?", "May I have / your passport / and booking confirmation, please?", "可唔可以俾護照同訂房確認我？", "May I have… 係有禮貌嘅「俾我」講法。"],
+    ["Your room is on the twelfth floor. Breakfast is served from six thirty.", "Your room is / on the twelfth floor. / Breakfast is served / from six thirty.", "你間房喺十二樓。早餐由六點半開始供應。", "twelfth 讀 twelf-th，舌尖輕觸上齒。"],
+    ["Check-out time is twelve noon. Would you like a late check-out?", "Check-out time / is twelve noon. / Would you like / a late check-out?", "退房時間係中午十二點。需唔需要延遲退房？", "Would you like… 用嚟提議，唔好讀成 will。"],
+    ["I'm sorry for the inconvenience. Let me check with housekeeping right away.", "I'm sorry / for the inconvenience. / Let me check / with housekeeping / right away.", "唔好意思造成不便。我即刻同房務部跟進。", "inconvenience 重音喺 ve：in-con-VE-ni-ence。"],
+    ["The shuttle bus leaves every thirty minutes from the main entrance.", "The shuttle bus / leaves / every thirty minutes / from the main entrance.", "穿梭巴士每三十分鐘喺正門開出。", "every thirty minutes = 每三十分鐘，唔使加 s 喺 every 後面。"],
+    ["Would you prefer a room with a harbour view or a city view?", "Would you prefer / a room / with a harbour view / or a city view?", "你想要海景房定城市景房？", "prefer 後面直接跟名詞，唔使加 to。"],
+    ["Please sign here, and here is your key card.", "Please sign here, / and here is / your key card.", "請喺呢度簽名，呢張係你嘅房卡。", "here is 俾一件嘢；幾件就用 here are。"],
+    ["If you need anything, just dial zero for the front desk.", "If you need anything, / just dial zero / for the front desk.", "有任何需要，撳零字就打到前台。", "dial zero 讀 dye-al zero。"],
+    ["The gym is open twenty-four hours, and the pool closes at ten.", "The gym is open / twenty-four hours, / and the pool / closes at ten.", "健身室二十四小時開放，泳池十點閂。", "closes 尾音 s 要讀出嚟。"],
+    ["Let me show you on the map. It's about a five-minute walk.", "Let me show you / on the map. / It's about / a five-minute walk.", "我喺地圖指俾你睇。大約行五分鐘。", "five-minute 做形容詞，minute 唔加 s。"],
+    ["We can store your luggage here until your flight tonight.", "We can store / your luggage here / until your flight tonight.", "我哋可以幫你寄存行李到今晚班機。", "luggage 唔可數，唔好講 luggages。"],
+    ["How was your stay with us? I hope you had a good rest.", "How was your stay / with us? / I hope / you had a good rest.", "今次住得點呀？希望你休息得好。", "送客時用，stay 做名詞指入住體驗。"],
+    ["The deposit will be refunded to your card within seven working days.", "The deposit / will be refunded / to your card / within seven working days.", "按金會喺七個工作天內退返去你張卡。", "within = 喺…之內，講期限好常用。"],
+    ["I'm afraid the restaurant is fully booked tonight. Shall I put you on the waiting list?", "I'm afraid / the restaurant is fully booked tonight. / Shall I put you / on the waiting list?", "唔好意思，餐廳今晚訂滿晒。幫你排後備好唔好？", "I'm afraid 喺度係「唔好意思」嘅婉轉講法，唔係驚。"],
+    ["Please take your time. There's no rush at all.", "Please take your time. / There's no rush / at all.", "慢慢嚟，唔使急。", "take your time 係固定片語。"],
+    ["Could you spell your name for me, please?", "Could you spell / your name / for me, please?", "可唔可以串一次你個名俾我？", "spell = 串字，正係「識讀就識串」嗰個 spell。"],
+    ["Your table is ready. Please follow me this way.", "Your table is ready. / Please follow me / this way.", "你張枱準備好喇，請跟我呢邊行。", "this way 帶路時講，配手勢。"],
+    ["We offer a wake-up call service. What time would you like it?", "We offer / a wake-up call service. / What time / would you like it?", "我哋有叫醒服務。你想幾點叫醒？", "wake-up call = 叫醒電話。"],
+    ["The Wi-Fi password is on the card next to the television.", "The Wi-Fi password / is on the card / next to the television.", "Wi-Fi 密碼喺電視隔籬張卡上面。", "next to = 喺隔籬。"],
+    ["Is there anything else I can do for you today?", "Is there anything else / I can do / for you today?", "今日仲有冇其他嘢幫到你？", "anything else 一齊讀，尾音連住。"],
+    ["Thank you for staying with us. We look forward to seeing you again.", "Thank you / for staying with us. / We look forward to / seeing you again.", "多謝你入住我哋酒店。期待再見到你。", "look forward to 後面跟 -ing，唔好跟原形。"],
+    ["The taxi rank is just outside. It takes about twenty minutes to the airport by train.", "The taxi rank / is just outside. / It takes about twenty minutes / to the airport / by train.", "的士站就喺門口出面。搭火車去機場大約二十分鐘。", "It takes + 時間 = 需要幾耐。"],
+    ["Let me confirm your booking: two nights, one king room, breakfast included.", "Let me confirm / your booking: / two nights, / one king room, / breakfast included.", "我同你確認訂房：兩晚，一間大床房，包早餐。", "included 放名詞後面 = 已包括。"],
+    ["Sorry, could you say that again more slowly, please?", "Sorry, / could you say that again / more slowly, please?", "唔好意思，可唔可以講慢啲再講一次？", "聽唔明時大方用呢句，唔使驚。"],
+    ["You can pay by card or in cash, whichever you prefer.", "You can pay / by card / or in cash, / whichever you prefer.", "可以碌卡或者俾現金，睇你鍾意。", "by card / in cash，介詞唔同，記成一對。"],
+    ["The lift is being repaired, but the other one is working fine.", "The lift / is being repaired, / but the other one / is working fine.", "呢部𨋢維修緊，不過另一部正常運作。", "is being repaired = 維修緊（被動進行式）。"],
+    ["Enjoy your stay, and please don't hesitate to ask if you need help.", "Enjoy your stay, / and please don't hesitate to ask / if you need help.", "祝你住得愉快，有需要隨時出聲。", "don't hesitate to ask = 唔好怕醜，隨時問。"]
+  ];
+  function hkDayNumber(){
+    var p = hkDateParts();
+    return Math.floor(Date.UTC(Number(p.year), Number(p.month) - 1, Number(p.day)) / 86400000);
+  }
+  function renderEnglish(){
+    var idx = ((hkDayNumber() % ENG.length) + ENG.length) % ENG.length;
+    var e = ENG[idx];
+    var p = hkDateParts();
+    $("engDate").textContent = p.month + "月" + p.day + "日";
+    $("engSent").textContent = e[0];
+    $("engChunk").textContent = e[1];
+    $("engMean").textContent = e[2];
+    $("engTip").textContent = e[3];
+  }
+
+  /* ---------- Sucheng ten-character challenge ---------- */
+  var ROOT_NAME = { A:"日", B:"月", C:"金", D:"木", E:"水", F:"火", G:"土", H:"竹",
+    I:"戈", J:"十", K:"大", L:"中", M:"一", N:"弓", O:"人", P:"心", Q:"手", R:"口",
+    S:"尸", T:"廿", U:"山", V:"女", W:"田", X:"難", Y:"卜" };
+  var SC_POOL = [
+    ["人","jan4","O"],["大","daai6","K"],["天","tin1","MK"],["日","jat6","A"],
+    ["月","jyut6","B"],["山","saan1","U"],["水","seoi2","E"],["火","fo2","F"],
+    ["木","muk6","D"],["金","gam1","C"],["土","tou2","G"],["口","hau2","R"],
+    ["手","sau2","Q"],["心","sam1","P"],["女","neoi5","V"],["明","ming4","AB"],
+    ["好","hou2","VN"],["你","nei5","OF"],["我","ngo5","HI"],["他","taa1","OD"],
+    ["是","si6","AO"],["的","dik1","HI"],["不","bat1","MF"],["有","jau5","KB"],
+    ["去","heoi3","GI"],["來","loi4","DO"],["港","gong2","EU"],["香","hoeng1","HA"],
+    ["中","zung1","L"],["小","siu2","NC"],["子","zi2","ND"],["上","soeng6","YM"],
+    ["下","haa6","MY"],["門","mun4","AN"],["問","man6","AR"],["時","si4","AI"],
+    ["朋","pang4","BB"],["友","jau5","KE"],["食","sik6","OV"],["車","ce1","JJ"]
+  ];
+  function renderSucheng(){
+    var seed = hkDayNumber() * 2654435761 % 4294967296;
+    function rand(){
+      seed = (seed * 1664525 + 1013904223) % 4294967296;
+      return seed / 4294967296;
+    }
+    var pool = SC_POOL.slice();
+    for (var i = pool.length - 1; i > 0; i--){
+      var j = Math.floor(rand() * (i + 1));
+      var t = pool[i]; pool[i] = pool[j]; pool[j] = t;
+    }
+    var today = pool.slice(0, 10);
+    var p = hkDateParts();
+    $("scDate").textContent = p.month + "月" + p.day + "日";
+    var opened = 0;
+    function progress(){
+      $("scProgress").innerHTML = opened >= 10 ?
+        "<b>十字完成。</b>聽日再嚟過新一組。" :
+        "已揭曉 <b>" + opened + " / 10</b>，諗到先撳嚟對答案。";
+    }
+    $("scGrid").innerHTML = "";
+    today.forEach(function(item){
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "sc-tile";
+      var roots = item[2].split("").map(function(k){ return ROOT_NAME[k] || k; }).join("");
+      btn.innerHTML = '<div class="ch">' + esc(item[0]) + '</div>' +
+        '<div class="jp">' + esc(item[1]) + '</div>' +
+        '<div class="code">' + esc(item[2]) + " " + esc(roots) + "</div>";
+      btn.setAttribute("aria-label", item[0] + "，撳嚟睇速成碼");
+      btn.addEventListener("click", function(){
+        if (!btn.classList.contains("open")){
+          btn.classList.add("open");
+          opened++;
+          progress();
+        }
+      });
+      $("scGrid").appendChild(btn);
+    });
+    progress();
+  }
+
+  /* ---------- beep ---------- */
+  var audioCtx = null;
+  function beep(times){
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      for (var i = 0; i < (times || 2); i++){
+        var o = audioCtx.createOscillator(), g = audioCtx.createGain();
+        o.frequency.value = 880;
+        g.gain.value = 0.12;
+        o.connect(g); g.connect(audioCtx.destination);
+        var t = audioCtx.currentTime + i * 0.35;
+        o.start(t); o.stop(t + 0.25);
+      }
+    } catch (e) { /* no audio */ }
+  }
+
+  /* ---------- water reminder (session only) ---------- */
+  var waterCups = 0, waterTimer = null, waterDueAt = 0;
+  function renderWater(){
+    $("waterCount").textContent = waterCups;
+    var html = "";
+    for (var i = 0; i < 8; i++) html += '<span class="cup' + (i < waterCups ? " full" : "") + '"></span>';
+    $("waterCups").innerHTML = html;
+  }
+  function waterRemindTick(){
+    var left = Math.max(0, Math.round((waterDueAt - Date.now()) / 1000));
+    if (left <= 0){
+      beep(3);
+      $("waterRemindLine").className = "remind-line due";
+      $("waterRemindLine").textContent = "夠鐘飲水喇，飲完撳「飲咗一杯」。";
+      waterDueAt = Date.now() + Number($("waterInterval").value) * 60000;
+      return;
+    }
+    var mm = Math.floor(left / 60), ss = left % 60;
+    $("waterRemindLine").className = "remind-line";
+    $("waterRemindLine").textContent = "下次提醒：" + mm + " 分 " +
+      String(ss).padStart(2, "0") + " 秒後";
+  }
+  function initWater(){
+    renderWater();
+    $("waterAdd").addEventListener("click", function(){
+      if (waterCups < 20) waterCups++;
+      renderWater();
+      if (waterCups === 8) $("waterRemindLine").textContent = "今日 8 杯達標，好嘢。";
+    });
+    $("waterUndo").addEventListener("click", function(){
+      if (waterCups > 0) waterCups--;
+      renderWater();
+    });
+    $("waterReset").addEventListener("click", function(){
+      waterCups = 0;
+      renderWater();
+    });
+    $("waterRemindBtn").addEventListener("click", function(){
+      if (waterTimer){
+        clearInterval(waterTimer);
+        waterTimer = null;
+        this.textContent = "開提醒";
+        $("waterRemindLine").textContent = "";
+      } else {
+        beep(1);
+        waterDueAt = Date.now() + Number($("waterInterval").value) * 60000;
+        waterTimer = setInterval(waterRemindTick, 1000);
+        this.textContent = "停提醒";
+        waterRemindTick();
+      }
+    });
+  }
+
+  /* ---------- pomodoro (session only) ---------- */
+  var pomo = { mode: "focus", left: 25 * 60, running: false, timer: null, done: 0 };
+  function renderPomo(){
+    var mm = Math.floor(pomo.left / 60), ss = pomo.left % 60;
+    $("pomoTime").textContent = String(mm).padStart(2, "0") + ":" + String(ss).padStart(2, "0");
+    $("pomoMode").textContent = pomo.mode === "focus" ? "專注 25 分鐘" : "休息 5 分鐘";
+    $("pomoSkip").textContent = pomo.mode === "focus" ? "跳去休息" : "跳去專注";
+    $("pomoToggle").textContent = pomo.running ? "暫停" : "開始";
+    $("pomoCount").textContent = "今次開頁完成咗 " + pomo.done +
+      " 個番茄。專注完自動轉 5 分鐘休息，響聲提示。";
+  }
+  function pomoSwitch(mode){
+    pomo.mode = mode;
+    pomo.left = mode === "focus" ? 25 * 60 : 5 * 60;
+    renderPomo();
+  }
+  function initPomo(){
+    renderPomo();
+    $("pomoToggle").addEventListener("click", function(){
+      if (pomo.running){
+        clearInterval(pomo.timer);
+        pomo.running = false;
+      } else {
+        beep(1);
+        pomo.running = true;
+        pomo.timer = setInterval(function(){
+          pomo.left--;
+          if (pomo.left <= 0){
+            beep(3);
+            if (pomo.mode === "focus"){ pomo.done++; pomoSwitch("break"); }
+            else pomoSwitch("focus");
+            return;
+          }
+          renderPomo();
+        }, 1000);
+      }
+      renderPomo();
+    });
+    $("pomoReset").addEventListener("click", function(){
+      clearInterval(pomo.timer);
+      pomo.running = false;
+      pomoSwitch("focus");
+    });
+    $("pomoSkip").addEventListener("click", function(){
+      pomoSwitch(pomo.mode === "focus" ? "break" : "focus");
+    });
+  }
+
+  /* ---------- public holiday countdown (1823 list, fetched 2026-12-15) ---------- */
+  var HOLIDAYS = [
+    ["2026-12-25","聖誕節"],["2026-12-26","聖誕節後第一個周日"],
+    ["2027-01-01","一月一日"],["2027-02-06","農曆年初一"],
+    ["2027-02-08","農曆年初三"],["2027-02-09","農曆年初四"],
+    ["2027-03-26","耶穌受難節"],["2027-03-27","耶穌受難節翌日"],
+    ["2027-03-29","復活節星期一"],["2027-04-05","清明節"],
+    ["2027-05-01","勞動節"],["2027-05-13","佛誕"],
+    ["2027-06-09","端午節"],["2027-07-01","香港特別行政區成立紀念日"],
+    ["2027-09-16","中秋節翌日"],["2027-10-01","國慶日"],
+    ["2027-10-08","重陽節"],["2027-12-25","聖誕節"],
+    ["2027-12-27","聖誕節後第一個周日"]
+  ];
+  function renderHoliday(){
+    var today = hkYmd();
+    var upcoming = HOLIDAYS.filter(function(h){ return h[0] >= today; });
+    if (!upcoming.length){
+      $("holidayName").textContent = "假期清單要更新";
+      $("holidayDays").textContent = "—";
+      return;
+    }
+    var next = upcoming[0];
+    var p = next[0].split("-");
+    var days = Math.round((Date.UTC(Number(p[0]), Number(p[1]) - 1, Number(p[2])) -
+      hkDayNumber() * 86400000) / 86400000);
+    $("holidayName").textContent = next[1] + "（" + Number(p[1]) + "月" + Number(p[2]) + "日）";
+    $("holidayDays").innerHTML = days === 0 ? "今日<span class=\"unit\"> 就係假期</span>" :
+      days + '<span class="unit"> 日後</span>';
+    $("holidayList").innerHTML = upcoming.slice(1, 4).map(function(h){
+      var q = h[0].split("-");
+      var d = Math.round((Date.UTC(Number(q[0]), Number(q[1]) - 1, Number(q[2])) -
+        hkDayNumber() * 86400000) / 86400000);
+      return '<div class="ms-row"><span class="k">' + esc(h[1]) + " · " +
+        Number(q[1]) + "月" + Number(q[2]) + '日</span><span class="v">' + d + " 日後</span></div>";
+    }).join("");
+  }
+
   /* ---------- refresh cycle ---------- */
   var refreshing = false;
   function refreshAll(){
@@ -603,7 +1117,7 @@
     }
     renderDate();
     var jobs = [loadWeather(), loadMarkSix()];
-    if (!isWidget) jobs.push(loadBuses());
+    if (!isWidget){ jobs.push(loadBuses()); jobs.push(loadTraffic()); }
     Promise.all(jobs).then(function(){
       refreshing = false;
       btn.disabled = false;
@@ -614,11 +1128,19 @@
 
   renderDate();
   renderBuses();
+  renderTraffic();
+  renderEnglish();
+  renderSucheng();
+  renderHoliday();
+  initWater();
+  initPomo();
   refreshAll();
+  setInterval(renderMsCount, 1000);
   $("refreshBtn").addEventListener("click", refreshAll);
   if (!isWidget){
     setInterval(loadBuses, 60000);          // buses every minute
     setInterval(renderBuses, 20000);        // keep "約 X 分鐘" ticking
+    setInterval(loadTraffic, 5 * 60000);    // MTR delay flags every 5 minutes
   }
   setInterval(loadWeather, 10 * 60000);     // weather every 10 minutes
   setInterval(loadMarkSix, 30 * 60000);     // mark six every 30 minutes
