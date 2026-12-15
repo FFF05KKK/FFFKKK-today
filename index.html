@@ -44,6 +44,7 @@
     }
   }
   *{box-sizing:border-box}
+  [hidden]{display:none !important}
   html{-webkit-text-size-adjust:100%}
   body{
     margin:0;background:var(--bg);color:var(--ink);
@@ -51,12 +52,20 @@
     padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
   }
   .wrap{max-width:880px;margin:0 auto;padding:20px 16px 36px}
-  .topbar{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px;margin:4px 2px 16px}
+  .topbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:4px 2px 16px}
   .date{font-size:22px;font-weight:900;letter-spacing:.01em}
   .date .dow{color:var(--amber)}
-  .snapshot{margin-left:auto;font-size:13px;color:var(--sub);background:var(--card);
+  .top-right{margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .snapshot{font-size:13px;color:var(--sub);background:var(--card);
     border:1px solid var(--line);border-radius:999px;padding:6px 12px;white-space:nowrap}
   .snapshot b{color:var(--ink);font-variant-numeric:tabular-nums}
+  .snapshot .live-dot{display:inline-block;width:8px;height:8px;border-radius:50%;
+    background:var(--good);margin-right:6px;vertical-align:1px}
+  .refresh-btn{font:inherit;font-size:13px;font-weight:700;color:var(--ink);
+    background:var(--card);border:1px solid var(--line);border-radius:999px;
+    padding:7px 14px;cursor:pointer;min-height:34px}
+  .refresh-btn:active{background:var(--amber-soft)}
+  .refresh-btn[disabled]{opacity:.55;cursor:default}
   .grid{display:grid;grid-template-columns:1fr;gap:14px}
   @media(min-width:720px){.grid{grid-template-columns:1.15fr .85fr}.bus-card{grid-column:1/-1}}
   .card{background:var(--card);border:1px solid var(--line);border-radius:20px;
@@ -64,6 +73,11 @@
   .card h2{margin:0 0 14px;font-size:15px;font-weight:700;color:var(--sub);
     display:flex;align-items:center;gap:8px}
   .card h2 .dot{width:8px;height:8px;border-radius:50%;background:var(--amber);flex:none}
+  .card h2 .src-time{margin-left:auto;font-size:12px;font-weight:500;color:var(--sub);
+    font-variant-numeric:tabular-nums;text-align:right}
+  .status-line{display:none;margin-top:12px;background:var(--amber-soft);color:var(--ink);
+    border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.65}
+  .status-line.show{display:block}
   /* weather */
   .wx-main{display:flex;align-items:flex-start;gap:18px;flex-wrap:wrap}
   .temp{font-size:76px;line-height:.95;font-weight:900;font-variant-numeric:tabular-nums}
@@ -72,7 +86,9 @@
   .wx-cond .cond{font-size:19px;font-weight:700;line-height:1.45}
   .wx-cond .place{color:var(--sub);font-size:13px;margin-top:4px}
   .warn-ok{display:inline-block;margin-top:10px;background:var(--good-soft);color:var(--good);
-    font-size:13px;font-weight:700;border-radius:999px;padding:5px 12px}
+    font-size:13px;font-weight:700;border-radius:999px;padding:5px 12px;line-height:1.5}
+  .warn-active{display:inline-block;margin-top:10px;background:var(--amber-soft);color:var(--ink);
+    font-size:13px;font-weight:700;border-radius:999px;padding:5px 12px;line-height:1.5}
   .wx-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
   .stat{background:var(--bg);border-radius:14px;padding:12px;text-align:center}
   .stat .v{font-size:20px;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -93,7 +109,7 @@
     display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px;
     font-variant-numeric:tabular-nums}
   .ball.extra{background:var(--card);color:var(--ball);border:2px solid var(--ball)}
-  .ms-prev{margin-top:14px;font-size:13px;color:var(--sub)}
+  .ms-prev{margin-top:14px;font-size:13px;color:var(--sub);line-height:1.6}
   /* bus */
   .bus-note{font-size:13px;color:var(--sub);margin:-6px 0 8px;line-height:1.6}
   .bus-list{list-style:none;margin:0;padding:0}
@@ -113,18 +129,14 @@
   .eta-next .mins{font-size:13px;font-weight:700}
   .eta-rest{color:var(--sub);font-size:14px;font-variant-numeric:tabular-nums;margin-top:2px}
   .eta-rest .sched{font-size:12px}
-  .passed{opacity:.45}
-  .passed .eta-next{color:var(--sub);text-decoration:line-through}
-  .stale-banner{display:none;margin-top:12px;background:var(--amber-soft);color:var(--ink);
-    border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.65}
-  .stale-banner.show{display:block}
+  .eta-msg{font-size:15px;font-weight:700;color:var(--sub);line-height:1.4}
   footer{margin-top:18px;color:var(--sub);font-size:13px;line-height:1.8;padding:0 2px}
   footer a{color:var(--eta);text-decoration:none;font-weight:500;
     display:inline-block;padding:4px 0;min-height:32px}
   @media(max-width:480px){
     .temp{font-size:62px}.ms-amount{font-size:38px}
     .badge{width:64px;font-size:18px}.eta-next{font-size:21px}
-    .dest{font-size:16px}.snapshot{margin-left:0}
+    .dest{font-size:16px}.top-right{margin-left:0}
   }
   /* widget */
   #widget{display:none}
@@ -149,126 +161,469 @@
 <body>
 
 <section id="widget" aria-label="香港今日小工具">
-  <div class="w-temp">21°C</div>
-  <div class="w-cond">大致多雲，下午短暫時間有陽光</div>
-  <div class="w-ms">今晚六合彩頭獎 <b>$1,300萬</b> · 21:15 截止</div>
-  <div class="w-time">12月15日（星期二）· 截至 13:17</div>
+  <div class="w-temp" id="wTemp">--°C</div>
+  <div class="w-cond" id="wCond">載入天氣中…</div>
+  <div class="w-ms" id="wMs">六合彩載入中…</div>
+  <div class="w-time" id="wTime"></div>
 </section>
 
 <main class="wrap">
   <div class="topbar">
-    <div class="date">2026年12月15日 <span class="dow">星期二</span></div>
-    <div class="snapshot">資料快照截至 <b>13:17</b>（香港時間）</div>
+    <div class="date" id="dateLine">香港今日</div>
+    <div class="top-right">
+      <div class="snapshot" id="livePill"><span class="live-dot"></span>載入即時資料中…</div>
+      <button class="refresh-btn" id="refreshBtn" type="button">重新整理</button>
+    </div>
   </div>
 
   <div class="grid">
     <!-- 天氣 -->
     <section class="card" aria-label="天氣">
-      <h2><span class="dot"></span>天氣</h2>
+      <h2><span class="dot"></span>天氣<span class="src-time" id="wxTime"></span></h2>
       <div class="wx-main">
-        <div class="temp">21<sup>°C</sup></div>
+        <div class="temp" id="wxTemp">--<sup>°C</sup></div>
         <div class="wx-cond">
-          <div class="cond">大致多雲，下午短暫時間有陽光</div>
-          <div class="place">香港天文台 · 13:00 錄得</div>
-          <span class="warn-ok">現時無天氣警告生效</span>
+          <div class="cond" id="wxCond">載入中…</div>
+          <div class="place" id="wxPlace">香港天文台</div>
+          <span class="warn-ok" id="wxWarn" hidden></span>
         </div>
       </div>
       <div class="wx-stats">
-        <div class="stat"><div class="v">65%</div><div class="k">相對濕度</div></div>
-        <div class="stat"><div class="v">4 · 中等</div><div class="k">紫外線指數（京士柏）</div></div>
-        <div class="stat"><div class="v">17–21°C</div><div class="k">明日（星期三）</div></div>
+        <div class="stat"><div class="v" id="wxHum">—</div><div class="k">相對濕度</div></div>
+        <div class="stat"><div class="v" id="wxUv">—</div><div class="k" id="wxUvLabel">紫外線指數</div></div>
+        <div class="stat"><div class="v" id="wxTmr">—</div><div class="k" id="wxTmrLabel">明日</div></div>
       </div>
-      <p class="wx-text"><span class="lbl">下午及今晚：</span>大致多雲。下午短暫時間有陽光。吹和緩至清勁東至東北風，離岸及高地間中吹強風。</p>
-      <p class="wx-text"><span class="lbl">展望：</span>未來一兩日早晚清涼，有一兩陣雨。星期五大致多雲及較為潮濕。星期六氣溫顯著下降及有幾陣雨。隨後一兩日早晚寒冷，市區最低氣溫在11度左右。</p>
+      <p class="wx-text" id="wxForecast" hidden></p>
+      <p class="wx-text" id="wxOutlook" hidden></p>
+      <div class="status-line" id="wxStatus"></div>
     </section>
 
     <!-- 六合彩 -->
     <section class="card" aria-label="六合彩">
-      <h2><span class="dot"></span>六合彩 · 今晚攪珠</h2>
-      <div class="ms-jackpot">估計頭獎基金（$10 一注獨中）</div>
-      <div class="ms-amount"><span class="cur">HK$</span> 13,000,000</div>
-      <div class="ms-rows">
-        <div class="ms-row"><span class="k">期數</span><span class="v">26/132</span></div>
-        <div class="ms-row"><span class="k">多寶</span><span class="v">$8,000,000</span></div>
-        <div class="ms-row"><span class="k">截止售票</span><span class="v">今晚 21:15</span></div>
-        <div class="ms-row"><span class="k">攪珠時間</span><span class="v">今晚 21:30</span></div>
+      <h2><span class="dot"></span><span id="msTitle">六合彩 · 下一期攪珠</span><span class="src-time" id="msTime"></span></h2>
+      <div id="msBody">
+        <div class="ms-jackpot">估計頭獎基金（$10 一注獨中）</div>
+        <div class="ms-amount" id="msAmount"><span class="cur">HK$</span> —</div>
+        <div class="ms-rows" id="msRows"></div>
+        <div class="ms-prev" id="msPrev"></div>
+        <div class="balls" id="msBalls"></div>
       </div>
-      <div class="ms-prev">上期（26/131，12月12日）攪出號碼 · 頭獎懸空</div>
-      <div class="balls" aria-label="上期號碼 4、13、18、36、39、47，特別號碼 11">
-        <span class="ball">4</span><span class="ball">13</span><span class="ball">18</span>
-        <span class="ball">36</span><span class="ball">39</span><span class="ball">47</span>
-        <span class="ball extra">11</span>
-      </div>
+      <div class="status-line" id="msStatus"></div>
     </section>
 
     <!-- 巴士 -->
     <section class="card bus-card" aria-label="巴士到站">
-      <h2><span class="dot"></span>巴士到站</h2>
-      <p class="bus-note">以下係今日 13:17 嘅到站時間快照，唔會自動更新；「原定班次」即按時間表推算。實際到站以巴士公司即時資料為準。</p>
+      <h2><span class="dot"></span>巴士到站<span class="src-time" id="busTime"></span></h2>
+      <p class="bus-note">即時到站時間，每分鐘自動更新；「原定班次」即按時間表推算。實際到站以巴士公司即時資料為準。</p>
       <ul class="bus-list" id="busList"></ul>
-      <div class="stale-banner" id="staleBanner">快照入面嘅班次時間已經過晒。想睇即時到站，請用九巴／城巴官方 App 或網站查詢上面嘅路線同車站。</div>
+      <div class="status-line" id="busStatus"></div>
     </section>
   </div>
 
   <footer>
-    資料來源：天氣 — 香港天文台開放數據（13:02 更新），<a href="https://my.weather.gov.hk/tc/wxinfo/currwx/fnd.htm?tablenote=true" target="_blank" rel="noopener">九天天氣預報</a>；
-    巴士 — 九巴、城巴開放數據（13:17 快照），<a href="https://www.citybus.com.hk/en/uploadedFiles/app_guide/tc.html" target="_blank" rel="noopener">城巴 App 即時抵站查詢</a>；
-    六合彩 — <a href="https://www.businesstimes.com.hk/articles/364269/%E5%85%AD%E5%90%88%E5%BD%A9-12%E6%9C%8815%E6%97%A5-%E6%94%AA%E7%8F%A0%E9%A0%AD%E7%8D%8E%E7%8D%A8%E8%B4%8F1300%E8%90%AC-%E4%B8%80%E5%80%8B%E8%99%9F%E7%A2%BC/" target="_blank" rel="noopener">今期攪珠資料</a>，一切以香港賽馬會公布為準。未滿18歲人士不得投注。
+    資料來源：天氣 — 香港天文台開放數據，<a href="https://my.weather.gov.hk/tc/wxinfo/currwx/fnd.htm?tablenote=true" target="_blank" rel="noopener">九天天氣預報</a>；
+    巴士 — 九巴、城巴開放數據，<a href="https://www.citybus.com.hk/en/uploadedFiles/app_guide/tc.html" target="_blank" rel="noopener">城巴 App 即時抵站查詢</a>；
+    六合彩 — 香港賽馬會，一切以馬會公布為準。未滿18歲人士不得投注。
   </footer>
 </main>
 
 <script>
-  // 2026-12-15 13:17 HKT snapshot from KMB / Citybus open data.
+  "use strict";
+  var HKT = "Asia/Hong_Kong";
+  var isWidget = document.documentElement.dataset.hatchView === "widget";
+
+  /* ---------- helpers ---------- */
+  function $(id){ return document.getElementById(id); }
+  function esc(s){
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+  function fmtTime(d, withSec){
+    return new Intl.DateTimeFormat("zh-HK", {
+      timeZone: HKT, hour: "2-digit", minute: "2-digit",
+      second: withSec ? "2-digit" : undefined, hour12: false
+    }).format(d);
+  }
+  function hkDateParts(d){
+    var parts = new Intl.DateTimeFormat("zh-HK", {
+      timeZone: HKT, year: "numeric", month: "numeric", day: "numeric", weekday: "long"
+    }).formatToParts(d || new Date());
+    var o = {};
+    parts.forEach(function(p){ o[p.type] = p.value; });
+    return o; // year, month, day, weekday（星期二）
+  }
+  function hkYmd(d){
+    var p = hkDateParts(d);
+    return p.year + "-" + String(p.month).padStart(2, "0") + "-" + String(p.day).padStart(2, "0");
+  }
+  function fetchJson(url, options){
+    var ctrl = ("AbortController" in window) ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 15000) : null;
+    var opts = options || {};
+    opts.cache = "no-store";
+    if (ctrl) opts.signal = ctrl.signal;
+    return fetch(url, opts).then(function(r){
+      if (timer) clearTimeout(timer);
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    }, function(e){
+      if (timer) clearTimeout(timer);
+      throw e;
+    });
+  }
+  function showStatus(el, msg){
+    if (msg){ el.textContent = msg; el.className = "status-line show"; }
+    else { el.textContent = ""; el.className = "status-line"; }
+  }
+  function money(n){
+    var v = Number(n);
+    return isFinite(v) ? v.toLocaleString("en-HK") : "—";
+  }
+
+  /* ---------- header date ---------- */
+  function renderDate(){
+    var p = hkDateParts();
+    $("dateLine").innerHTML = esc(p.year) + "年" + esc(p.month) + "月" + esc(p.day) +
+      '日 <span class="dow">' + esc(p.weekday) + "</span>";
+    $("wTime").textContent = p.month + "月" + p.day + "日（" + p.weekday + "）";
+  }
+
+  var lastOk = { weather: null, bus: null, marksix: null };
+  function renderLivePill(){
+    var times = [lastOk.weather, lastOk.bus, lastOk.marksix].filter(Boolean);
+    if (!times.length){
+      if (!refreshing) $("livePill").textContent = "即時資料暫時攞唔到";
+      return;
+    }
+    var latest = new Date(Math.max.apply(null, times.map(function(t){ return t.getTime(); })));
+    $("livePill").innerHTML = '<span class="live-dot"></span>即時資料 · 最後更新 <b>' +
+      esc(fmtTime(latest, true)) + "</b>";
+  }
+
+  /* ---------- weather (Hong Kong Observatory open data) ---------- */
+  var HKO = "https://data.weather.gov.hk/weatherAPI/opendata/weather.php?lang=tc&dataType=";
+  function shortCond(desc){
+    if (!desc) return "";
+    var sentences = desc.split("。").map(function(s){ return s.trim(); }).filter(Boolean);
+    var keep = sentences.filter(function(s){ return s.indexOf("吹") !== 0; });
+    return (keep.length ? keep : sentences).join("，");
+  }
+  function loadWeather(){
+    var jobs = ["rhrread", "flw", "fnd", "warnsum"].map(function(dt){
+      return fetchJson(HKO + dt).then(
+        function(d){ return { dt: dt, ok: true, data: d }; },
+        function(){ return { dt: dt, ok: false }; }
+      );
+    });
+    return Promise.all(jobs).then(function(results){
+      var by = {};
+      results.forEach(function(r){ by[r.dt] = r; });
+      var anyOk = results.some(function(r){ return r.ok; });
+      if (!anyOk) throw new Error("weather unavailable");
+
+      var cond = "";
+      if (by.rhrread.ok){
+        var r = by.rhrread.data;
+        var temp = (r.temperature && r.temperature.data || []).filter(function(x){
+          return x.place === "香港天文台";
+        })[0];
+        var hum = (r.humidity && r.humidity.data || []).filter(function(x){
+          return x.place === "香港天文台";
+        })[0];
+        if (temp) $("wxTemp").innerHTML = esc(temp.value) + "<sup>°C</sup>";
+        if (hum) $("wxHum").textContent = hum.value + "%";
+        var uv = r.uvindex && r.uvindex.data && r.uvindex.data[0];
+        if (uv){
+          $("wxUv").textContent = uv.value + (uv.desc ? " · " + uv.desc : "");
+          $("wxUvLabel").textContent = "紫外線指數（" + uv.place + "）";
+        } else {
+          $("wxUv").textContent = "—";
+          $("wxUvLabel").textContent = "紫外線指數";
+        }
+        if (r.updateTime){
+          $("wxPlace").textContent = "香港天文台 · " + fmtTime(new Date(r.updateTime)) + " 錄得";
+        }
+        if (temp) $("wTemp").textContent = temp.value + "°C";
+      }
+      if (by.flw.ok){
+        var f = by.flw.data;
+        cond = shortCond(f.forecastDesc);
+        if (cond) $("wxCond").textContent = cond;
+        if (f.forecastDesc){
+          var period = (f.forecastPeriod || "").replace(/^本港地區/, "").replace(/天氣預測$/, "");
+          $("wxForecast").innerHTML = '<span class="lbl">' + esc(period || "預測") + "：</span>" + esc(f.forecastDesc);
+          $("wxForecast").hidden = false;
+        }
+        if (f.outlook){
+          $("wxOutlook").innerHTML = '<span class="lbl">展望：</span>' + esc(f.outlook);
+          $("wxOutlook").hidden = false;
+        }
+      }
+      if (cond) $("wCond").textContent = cond;
+      if (by.fnd.ok){
+        var tmr = by.fnd.data.weatherForecast && by.fnd.data.weatherForecast[0];
+        if (tmr && tmr.forecastMintemp && tmr.forecastMaxtemp){
+          $("wxTmr").textContent = tmr.forecastMintemp.value + "–" + tmr.forecastMaxtemp.value + "°C";
+          $("wxTmrLabel").textContent = "明日（" + (tmr.week || "") + "）";
+        }
+      }
+      if (by.warnsum.ok){
+        var names = Object.keys(by.warnsum.data || {}).map(function(k){
+          var w = by.warnsum.data[k];
+          return w && w.name ? w.name : "";
+        }).filter(Boolean);
+        var warnEl = $("wxWarn");
+        warnEl.hidden = false;
+        if (names.length){
+          warnEl.className = "warn-active";
+          warnEl.textContent = "⚠ " + names.join("、") + "生效";
+        } else {
+          warnEl.className = "warn-ok";
+          warnEl.textContent = "現時無天氣警告生效";
+        }
+      }
+      lastOk.weather = new Date();
+      $("wxTime").textContent = "更新 " + fmtTime(lastOk.weather);
+      var failed = results.filter(function(r){ return !r.ok; }).length;
+      showStatus($("wxStatus"), failed ?
+        "部分天氣資料暫時攞唔到，顯示緊最後成功更新嘅資料（" + fmtTime(lastOk.weather) + "）。" : "");
+      renderLivePill();
+    }).catch(function(){
+      showStatus($("wxStatus"), "天氣資料暫時攞唔到。" +
+        (lastOk.weather ? "最後成功更新：" + fmtTime(lastOk.weather) + "。" : "請稍後再試。"));
+      if (!lastOk.weather){
+        $("wxCond").textContent = "暫時攞唔到天氣資料";
+        $("wCond").textContent = "天氣資料暫時攞唔到";
+      }
+    });
+  }
+
+  /* ---------- Mark Six (HKJC) ---------- */
+  var MS_QUERY = "\n    fragment lotteryDrawsFragment on LotteryDraw {\n    id\n    year\n" +
+    "    no\n    openDate\n    closeDate\n    drawDate\n    status\n" +
+    "    snowballCode\n    snowballName_en\n    snowballName_ch\n" +
+    "    lotteryPool {\n      sell\n      status\n      totalInvestment\n" +
+    "      jackpot\n      unitBet\n      estimatedPrize\n" +
+    "      derivedFirstPrizeDiv\n      lotteryPrizes {\n        type\n" +
+    "        winningUnit\n        dividend\n      }\n    }\n" +
+    "    drawResult {\n      drawnNo\n      xDrawnNo\n    }\n  }" +
+    "\n    fragment lotteryStatFragment on LotteryStat {\n    year\n    no\n    drawDate\n" +
+    "    drawnNumbers {\n        lastDrawnIn\n        totalNumber\n        drawnNo\n    }\n  }" +
+    "\n    query marksix {\n        lotteryDraws {\n          ...lotteryDrawsFragment\n        }\n" +
+    "        lotteryStats {\n          ...lotteryStatFragment\n        }\n    }\n  ";
+  function drawNo(d){
+    return String(d.year).slice(2) + "/" + String(d.no).padStart(3, "0");
+  }
+  function dayLabel(ymd){
+    var today = hkYmd();
+    if (ymd === today) return "今晚";
+    var tmr = hkYmd(new Date(Date.now() + 86400000));
+    if (ymd === tmr) return "明晚";
+    var p = ymd.split("-");
+    return Number(p[1]) + "月" + Number(p[2]) + "日";
+  }
+  function loadMarkSix(){
+    return fetchJson("https://info.cld.hkjc.com/graphql/base/", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ operationName: "marksix", query: MS_QUERY, variables: {} })
+    }).then(function(res){
+      var draws = res && res.data && res.data.lotteryDraws;
+      if (!draws || !draws.length) throw new Error("no draws");
+      var next = draws.filter(function(d){
+        return !(d.drawResult && d.drawResult.drawnNo && d.drawResult.drawnNo.length === 6);
+      })[0];
+      var last = draws.filter(function(d){
+        return d.drawResult && d.drawResult.drawnNo && d.drawResult.drawnNo.length === 6;
+      })[0];
+      if (!next && !last) throw new Error("no draw data");
+
+      if (next){
+        var pool = next.lotteryPool || {};
+        var drawYmd = String(next.drawDate || "").slice(0, 10);
+        var label = dayLabel(drawYmd);
+        $("msTitle").textContent = "六合彩 · " + label + "攪珠";
+        $("msAmount").innerHTML = '<span class="cur">HK$</span> ' + esc(money(pool.derivedFirstPrizeDiv));
+        var rows = [
+          ["期數", drawNo(next)],
+          ["多寶", "$" + money(pool.jackpot)]
+        ];
+        if (next.snowballName_ch) rows.push(["金多寶", next.snowballName_ch]);
+        if (next.closeDate) rows.push(["截止售票", label + " " + fmtTime(new Date(next.closeDate))]);
+        rows.push(["攪珠時間", label + " 21:30"]);
+        $("msRows").innerHTML = rows.map(function(r){
+          return '<div class="ms-row"><span class="k">' + esc(r[0]) +
+            '</span><span class="v">' + esc(r[1]) + "</span></div>";
+        }).join("");
+        var wan = Number(pool.derivedFirstPrizeDiv);
+        $("wMs").innerHTML = label + "六合彩頭獎 <b>$" +
+          esc(isFinite(wan) ? Math.round(wan / 10000).toLocaleString("en-HK") : "—") + "萬</b>" +
+          (next.closeDate ? " · " + esc(fmtTime(new Date(next.closeDate))) + " 截止" : "");
+      }
+      if (last){
+        var prize = ((last.lotteryPool || {}).lotteryPrizes || []).filter(function(p){
+          return p.type === 1;
+        })[0];
+        var prizeNote = "";
+        if (prize){
+          if (Number(prize.winningUnit) > 0){
+            var units = Number(prize.winningUnit) / Number((last.lotteryPool || {}).unitBet || 10);
+            prizeNote = " · 頭獎 " + units + " 注中，每注派 $" + money(prize.dividend);
+          } else {
+            prizeNote = " · 頭獎懸空";
+          }
+        }
+        var lp = String(last.drawDate || "").slice(0, 10).split("-");
+        $("msPrev").textContent = "上期（" + drawNo(last) + "，" +
+          Number(lp[1]) + "月" + Number(lp[2]) + "日）攪出號碼" + prizeNote;
+        var balls = last.drawResult.drawnNo.map(function(n){
+          return '<span class="ball">' + esc(n) + "</span>";
+        }).join("") + '<span class="ball extra">' + esc(last.drawResult.xDrawnNo) + "</span>";
+        $("msBalls").innerHTML = balls;
+        $("msBalls").setAttribute("aria-label",
+          "上期號碼 " + last.drawResult.drawnNo.join("、") + "，特別號碼 " + last.drawResult.xDrawnNo);
+      }
+      lastOk.marksix = new Date();
+      $("msTime").textContent = "更新 " + fmtTime(lastOk.marksix);
+      showStatus($("msStatus"), "");
+      renderLivePill();
+    }).catch(function(){
+      showStatus($("msStatus"), "六合彩資料暫時攞唔到。" +
+        (lastOk.marksix ? "最後成功更新：" + fmtTime(lastOk.marksix) + "。" : "請稍後再試，或以馬會公布為準。"));
+      if (!lastOk.marksix) $("wMs").textContent = "六合彩資料暫時攞唔到";
+    });
+  }
+
+  /* ---------- buses (KMB / Citybus open data) ---------- */
   // Only route, direction and stop name are shown.
   var BUSES = [
-    { route:"41A",  co:"kmb", coName:"九巴", dest:"尖沙咀東",       stop:"長安巴士總站",
-      etas:[["13:35",1],["13:55",1],["14:15",1]] },
-    { route:"281A", co:"kmb", coName:"九巴", dest:"九龍站",         stop:"旺角豉油街",
-      etas:[["13:27",0],["13:40",0],["13:50",0]] },
-    { route:"238X", co:"kmb", coName:"九巴", dest:"中港碼頭",       stop:"旺角豉油街",
-      etas:[["13:23",0],["13:42",0],["14:01",1]] },
-    { route:"3C",   co:"kmb", coName:"九巴", dest:"中港碼頭",       stop:"旺角豉油街",
-      etas:[["13:26",0],["13:48",0],["14:04",1]] },
-    { route:"50",   co:"ctb", coName:"城巴", dest:"尖沙咀（九龍站）", stop:"信和中心，彌敦道",
-      etas:[["13:20",0],["13:31",0],["14:01",0]] },
-    { route:"41A",  co:"kmb", coName:"九巴", dest:"長安",           stop:"金巴利道",
-      etas:[["13:35",1],["13:55",1],["14:15",1]] }
+    { route: "41A",  co: "kmb", coName: "九巴", dest: "尖沙咀東",       stop: "長安巴士總站",
+      dir: "O", url: "https://data.etabus.gov.hk/v1/transport/kmb/eta/6ACF3394256E280F/41A/1" },
+    { route: "281A", co: "kmb", coName: "九巴", dest: "九龍站",         stop: "旺角豉油街",
+      dir: "O", url: "https://data.etabus.gov.hk/v1/transport/kmb/eta/8E3A5C15E42020BB/281A/1" },
+    { route: "238X", co: "kmb", coName: "九巴", dest: "中港碼頭",       stop: "旺角豉油街",
+      dir: "O", url: "https://data.etabus.gov.hk/v1/transport/kmb/eta/7BE18698D0E8FDCE/238X/1" },
+    { route: "3C",   co: "kmb", coName: "九巴", dest: "中港碼頭",       stop: "旺角豉油街",
+      dir: "O", url: "https://data.etabus.gov.hk/v1/transport/kmb/eta/7BE18698D0E8FDCE/3C/1" },
+    { route: "50",   co: "ctb", coName: "城巴", dest: "尖沙咀（九龍站）", stop: "信和中心，彌敦道",
+      dir: "O", url: "https://rt.data.gov.hk/v2/transport/citybus/eta/CTB/001561/50" },
+    { route: "41A",  co: "kmb", coName: "九巴", dest: "長安",           stop: "金巴利道",
+      dir: "I", url: "https://data.etabus.gov.hk/v1/transport/kmb/eta/EA4A3876639F21B4/41A/1" }
   ];
-  var SNAPSHOT_DATE = "2026-12-15";
+  var busState = BUSES.map(function(){ return { status: "loading", etas: [] }; });
 
-  function etaTime(hm){
-    return new Date(SNAPSHOT_DATE + "T" + hm + ":00+08:00").getTime();
-  }
-  function render(){
+  function renderBuses(){
     var now = Date.now();
-    var list = document.getElementById("busList");
-    var allPassed = true;
-    list.innerHTML = BUSES.map(function(b){
-      var upcoming = b.etas.filter(function(e){ return etaTime(e[0]) > now; });
-      var passed = upcoming.length === 0;
-      if (!passed) allPassed = false;
-      var next = passed ? b.etas[b.etas.length - 1] : upcoming[0];
-      var rest = passed ? [] : upcoming.slice(1);
-      var mins = Math.max(0, Math.round((etaTime(next[0]) - now) / 60000));
-      var minsHtml = passed ? "" :
-        ' <span class="mins">' + (mins <= 0 ? "即將到站" : "約 " + mins + " 分鐘") + "</span>";
-      var restHtml = rest.length ?
-        '<div class="eta-rest">下一班 ' + rest.map(function(e){
-          return e[0] + (e[1] ? ' <span class="sched">（原定）</span>' : "");
-        }).join(" · ") + "</div>" : "";
-      var schedHtml = (!passed && next[1]) ? '<div class="eta-rest">原定班次</div>' : "";
-      return '<li class="bus' + (passed ? " passed" : "") + '">' +
-        '<div class="badge ' + b.co + '">' + b.route + "</div>" +
-        '<div class="bus-mid"><div class="dest"><span class="to">往</span> ' + b.dest + "</div>" +
-        '<div class="stop">' + b.stop + ' <span class="co">· ' + b.coName + "</span></div></div>" +
-        '<div class="etas"><div class="eta-next">' + next[0] + minsHtml + "</div>" +
-        schedHtml + restHtml + "</div></li>";
+    $("busList").innerHTML = BUSES.map(function(b, i){
+      var st = busState[i];
+      var right;
+      if (st.status === "loading"){
+        right = '<div class="eta-msg">載入中…</div>';
+      } else if (st.status === "error"){
+        right = '<div class="eta-msg">暫時攞唔到</div>';
+      } else {
+        var upcoming = st.etas.filter(function(e){ return e.time > now - 30000; });
+        if (!upcoming.length){
+          right = '<div class="eta-msg">暫時未有班次資料</div>';
+        } else {
+          var next = upcoming[0];
+          var mins = Math.round((next.time - now) / 60000);
+          var minsHtml = ' <span class="mins">' +
+            (mins <= 0 ? "即將到站" : "約 " + mins + " 分鐘") + "</span>";
+          var note = next.rmk ? '<div class="eta-rest">' + esc(next.rmk) + "</div>" : "";
+          var rest = upcoming.slice(1, 3);
+          var restHtml = rest.length ?
+            '<div class="eta-rest">下一班 ' + rest.map(function(e){
+              return esc(fmtTime(new Date(e.time))) +
+                (e.rmk ? ' <span class="sched">（' + esc(e.rmk) + "）</span>" : "");
+            }).join(" · ") + "</div>" : "";
+          right = '<div class="eta-next">' + esc(fmtTime(new Date(next.time))) + minsHtml + "</div>" +
+            note + restHtml;
+        }
+      }
+      return '<li class="bus">' +
+        '<div class="badge ' + b.co + '">' + esc(b.route) + "</div>" +
+        '<div class="bus-mid"><div class="dest"><span class="to">往</span> ' + esc(b.dest) + "</div>" +
+        '<div class="stop">' + esc(b.stop) + ' <span class="co">· ' + esc(b.coName) + "</span></div></div>" +
+        '<div class="etas">' + right + "</div></li>";
     }).join("");
-    document.getElementById("staleBanner").className =
-      "stale-banner" + (allPassed ? " show" : "");
   }
-  render();
-  setInterval(render, 30000);
+
+  var busLoading = false;
+  function loadBuses(){
+    if (busLoading) return Promise.resolve();
+    busLoading = true;
+    var jobs = BUSES.map(function(b, i){
+      return fetchJson(b.url).then(function(res){
+        var rows = (res && res.data || []).filter(function(x){
+          return x.dir === b.dir && x.eta;
+        }).map(function(x){
+          return { time: new Date(x.eta).getTime(), rmk: x.rmk_tc || "" };
+        }).filter(function(e){ return isFinite(e.time); })
+          .sort(function(a, c){ return a.time - c.time; });
+        busState[i] = { status: "ok", etas: rows };
+        return true;
+      }, function(){
+        if (busState[i].status !== "ok") busState[i] = { status: "error", etas: [] };
+        return false;
+      });
+    });
+    return Promise.all(jobs).then(function(results){
+      busLoading = false;
+      var okCount = results.filter(Boolean).length;
+      if (okCount > 0){
+        lastOk.bus = new Date();
+        $("busTime").textContent = "更新 " + fmtTime(lastOk.bus, true);
+      }
+      if (okCount === 0){
+        showStatus($("busStatus"), "巴士到站資料暫時攞唔到。" +
+          (lastOk.bus ? "最後成功更新：" + fmtTime(lastOk.bus) + "。" : "請稍後再試。"));
+      } else if (okCount < BUSES.length){
+        showStatus($("busStatus"), "部分路線暫時攞唔到即時到站時間，其餘照常更新。");
+      } else {
+        showStatus($("busStatus"), "");
+      }
+      renderBuses();
+      renderLivePill();
+    });
+  }
+
+  /* ---------- refresh cycle ---------- */
+  var refreshing = false;
+  function refreshAll(){
+    if (refreshing) return;
+    refreshing = true;
+    var btn = $("refreshBtn");
+    btn.disabled = true;
+    btn.textContent = "更新中…";
+    if (!lastOk.weather && !lastOk.bus && !lastOk.marksix){
+      $("livePill").innerHTML = '<span class="live-dot"></span>載入即時資料中…';
+    }
+    renderDate();
+    var jobs = [loadWeather(), loadMarkSix()];
+    if (!isWidget) jobs.push(loadBuses());
+    Promise.all(jobs).then(function(){
+      refreshing = false;
+      btn.disabled = false;
+      btn.textContent = "重新整理";
+      renderLivePill();
+    });
+  }
+
+  renderDate();
+  renderBuses();
+  refreshAll();
+  $("refreshBtn").addEventListener("click", refreshAll);
+  if (!isWidget){
+    setInterval(loadBuses, 60000);          // buses every minute
+    setInterval(renderBuses, 20000);        // keep "約 X 分鐘" ticking
+  }
+  setInterval(loadWeather, 10 * 60000);     // weather every 10 minutes
+  setInterval(loadMarkSix, 30 * 60000);     // mark six every 30 minutes
+  document.addEventListener("visibilitychange", function(){
+    if (!document.hidden) refreshAll();
+  });
 </script>
 </body>
 </html>
