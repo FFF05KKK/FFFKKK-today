@@ -1,0 +1,91 @@
+name: Update HKO today high/low
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-weather-today
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch HKO homepage figures and write weather-today.json
+        run: |
+          python3 - <<'PY'
+          import json, urllib.request
+          from datetime import datetime
+          from zoneinfo import ZoneInfo
+
+          url = "https://www.hko.gov.hk/wxinfo/json/one_json.xml"
+          req = urllib.request.Request(url, headers={"User-Agent": "FFFKKK-today weather sync"})
+          with urllib.request.urlopen(req, timeout=30) as r:
+              data = json.load(r)
+
+          now = datetime.now(ZoneInfo("Asia/Hong_Kong"))
+          today = now.strftime("%Y-%m-%d")
+          today_compact = now.strftime("%Y%m%d")
+
+          hko = data.get("hko") or {}
+          bulletin = str(hko.get("BulletinTime") or "")
+          if not bulletin.startswith(today_compact):
+              print(f"HKO bulletin {bulletin!r} is not dated today ({today_compact}); leaving file unchanged.")
+              raise SystemExit(0)
+
+          def num(v):
+              try:
+                  return int(float(v))
+              except (TypeError, ValueError):
+                  return None
+
+          out = {
+              "date": today,
+              "max": num(hko.get("HomeMaxTemperature")),
+              "min": num(hko.get("HomeMinTemperature")),
+              "psr": None,
+              "wind": None,
+              "source": "Hong Kong Observatory homepage figures",
+              "bulletinTime": bulletin,
+              "fetchedAt": now.isoformat(timespec="seconds"),
+          }
+          if out["max"] is None and out["min"] is None:
+              print("No HKO high/low in payload; leaving file unchanged.")
+              raise SystemExit(0)
+
+          f9d = ((data.get("F9D") or {}).get("WeatherForecast") or [])
+          if f9d and str(f9d[0].get("ForecastDate")) == today_compact:
+              out["psr"] = f9d[0].get("PSR")
+              out["wind"] = f9d[0].get("ForecastWind")
+
+          try:
+              old = json.load(open("weather-today.json"))
+          except Exception:
+              old = {}
+          keys = ("date", "max", "min", "psr", "wind", "bulletinTime")
+          if all(old.get(k) == out.get(k) for k in keys):
+              print("weather-today.json already current; no change.")
+              raise SystemExit(0)
+
+          with open("weather-today.json", "w", encoding="utf-8") as f:
+              json.dump(out, f, ensure_ascii=False, indent=2)
+              f.write("\n")
+          print("Wrote", out)
+          PY
+      - name: Commit only if changed
+        run: |
+          if git diff --quiet -- weather-today.json; then
+            echo "No change to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add weather-today.json
+          git commit -m "Update HKO today high/low"
+          git push
