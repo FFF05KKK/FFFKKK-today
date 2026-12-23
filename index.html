@@ -676,6 +676,38 @@
             '<div class="hi">' + esc(hi) + '</div>' +
             '<div class="lo">' + esc(lo) + '</div></div>';
         }).join("");
+        /* HKO homepage F9D includes today (temps, PSR, wind force);
+           prefer it for the header strip when present and dated today. */
+        var f9d = home && home.F9D && home.F9D.WeatherForecast;
+        if (f9d && f9d.length && String(f9d[0].ForecastDate) === todayYmd){
+          var dirMap = {east:"東", northeast:"東北", north:"北", northwest:"西北",
+            west:"西", southwest:"西南", south:"南", southeast:"東南"};
+          var wm = String(f9d[0].ForecastWind || "").match(
+            /^([A-Za-z]+)(?: to ([A-Za-z]+))? force (\d+)/);
+          if (wm && dirMap[wm[1].toLowerCase()]){
+            $("wxWind").textContent = dirMap[wm[1].toLowerCase()] +
+              (wm[2] && dirMap[wm[2].toLowerCase()] ? "至" + dirMap[wm[2].toLowerCase()] : "") +
+              " " + wm[3] + "級";
+          }
+          var psrMap = {Low:"低", "Medium Low":"中低", Medium:"中",
+            "Medium High":"中高", High:"高"};
+          if (f9d[0].PSR && psrMap[f9d[0].PSR])
+            $("wxRain").textContent = "降雨 " + psrMap[f9d[0].PSR];
+          if (f9d[1]){
+            var iconNum = String(f9d[1].ForecastIcon || "").match(/(\d+)/);
+            var c2 = iconNum ? wxCondLabel(iconNum[1]) : "";
+            if (c2) $("wxTmrCond").textContent = "聽日 · " + c2;
+          }
+          var wkShort = ["週日","週一","週二","週三","週四","週五","週六"];
+          $("wxStrip").innerHTML = f9d.slice(0, 6).map(function(d, i){
+            var ic = String(d.ForecastIcon || "").match(/(\d+)/);
+            return '<div class="wx2-day' + (i === 0 ? " today" : "") + '">' +
+              '<div class="wk">' + esc(wkShort[Number(d.WeekDay)] || "") + '</div>' +
+              '<div class="ic">' + wxIconSvg(ic ? ic[1] : null) + '</div>' +
+              '<div class="hi">' + esc(d.ForecastMaxtemp) + '°C</div>' +
+              '<div class="lo">' + esc(d.ForecastMintemp) + '°C</div></div>';
+          }).join("");
+        }
         renderFnd(list);
       } else {
         showStatus($("fndStatus"), "9 日預報暫時攞唔到，請稍後再試。");
