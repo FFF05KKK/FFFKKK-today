@@ -104,8 +104,6 @@
   .stat .v{font-size:20px;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}
   @media(max-width:480px){.stat .v{font-size:17px}.stat{padding:12px 6px}}
   .stat .k{font-size:12px;color:var(--sub);margin-top:2px}
-  .wx-text{margin:16px 0 0;font-size:15px;line-height:1.75}
-  .wx-text .lbl{font-weight:700;color:var(--amber)}
   /* weather header v2 (screenshot layout, no location) */
   .wx2-date{font-size:20px;font-weight:900;letter-spacing:.01em;display:flex;align-items:baseline;gap:10px}
   .wx2-date .src-time{margin-left:auto;font-size:12px;font-weight:500;color:var(--sub);font-variant-numeric:tabular-nums}
@@ -305,8 +303,6 @@
         <span class="wx2-pill wind"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9.5a2.8 2.8 0 1 0-2.8-2.8"/><path d="M2.5 12.5h14.5a2.8 2.8 0 1 1-2.8 2.8"/><path d="M3 17h6"/></svg><span id="wxWind">—</span></span>
       </div>
       <div class="wx2-strip" id="wxStrip" aria-label="六日預報"></div>
-      <p class="wx-text" id="wxForecast" hidden></p>
-      <p class="wx-text" id="wxOutlook" hidden></p>
       <div class="status-line" id="wxStatus"></div>
     </section>
 
@@ -431,7 +427,7 @@
   </div>
 
   <footer>
-    資料來源：天氣 — 香港天文台開放數據，<a href="https://my.weather.gov.hk/tc/wxinfo/currwx/fnd.htm?tablenote=true" target="_blank" rel="noopener">九天天氣預報</a>；
+    資料來源：天氣 — 香港天文台開放數據，<a href="https://my.weather.gov.hk/tc/wxinfo/currwx/fnd.htm?tablenote=true" target="_blank" rel="noopener">九天天氣預報</a>，今日高低溫同降雨機率 — Open-Meteo；
     巴士 — 九巴、城巴開放數據，<a href="https://www.citybus.com.hk/en/uploadedFiles/app_guide/tc.html" target="_blank" rel="noopener">城巴 App 即時抵站查詢</a>；
     港鐵 — 港鐵即時列車資料；隧道行車時間 — 運輸署開放數據；
     公眾假期 — 政府 1823；
@@ -566,15 +562,30 @@
   function loadWeather(){
     var homeJob = fetchJson("https://www.hko.gov.hk/wxinfo/json/one_json.xml").then(
       function(d){ return d; }, function(){ return null; });
+    /* Open-Meteo (CORS-open) supplies today's high/low + rain probability
+       when the HKO homepage JSON is blocked by CORS on this origin.
+       Generic Hong Kong coordinates; no location label is shown. */
+    var omJob = fetchJson("https://api.open-meteo.com/v1/forecast?latitude=22.32&longitude=114.17" +
+      "&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max" +
+      "&timezone=Asia%2FHong_Kong&forecast_days=2").then(function(d){
+        var daily = d && d.daily;
+        if (!daily || !daily.time) return null;
+        var idx = daily.time.indexOf(hkYmd());
+        if (idx < 0) return null;
+        function num(arr){ var v = arr && arr[idx]; return (v == null || !isFinite(Number(v))) ? null : Math.round(Number(v)); }
+        return { max: num(daily.temperature_2m_max), min: num(daily.temperature_2m_min),
+                 rain: num(daily.precipitation_probability_max) };
+      }, function(){ return null; });
     var jobs = ["rhrread", "flw", "fnd", "warnsum"].map(function(dt){
       return fetchJson(HKO + dt).then(
         function(d){ return { dt: dt, ok: true, data: d }; },
         function(){ return { dt: dt, ok: false }; }
       );
     });
-    return Promise.all(jobs.concat([homeJob])).then(function(results){
-      var home = results[results.length - 1];
-      results = results.slice(0, results.length - 1);
+    return Promise.all(jobs.concat([homeJob, omJob])).then(function(results){
+      var om = results[results.length - 1];
+      var home = results[results.length - 2];
+      results = results.slice(0, results.length - 2);
       var by = {};
       results.forEach(function(r){ by[r.dt] = r; });
       var anyOk = results.some(function(r){ return r.ok; });
@@ -602,15 +613,6 @@
         flwDesc = f.forecastDesc || "";
         var windText = parseWind(flwDesc);
         if (windText) $("wxWind").textContent = windText;
-        if (f.forecastDesc){
-          var period = (f.forecastPeriod || "").replace(/^本港地區/, "").replace(/天氣預測$/, "");
-          $("wxForecast").innerHTML = '<span class="lbl">' + esc(period || "預測") + "：</span>" + esc(f.forecastDesc);
-          $("wxForecast").hidden = false;
-        }
-        if (f.outlook){
-          $("wxOutlook").innerHTML = '<span class="lbl">展望：</span>' + esc(f.outlook);
-          $("wxOutlook").hidden = false;
-        }
       }
       if (cond) $("wCond").textContent = cond;
       if (by.fnd.ok){
@@ -636,10 +638,12 @@
         }
         var todayMax = homeMax != null ? homeMax :
           (todayEntry && todayEntry.forecastMaxtemp ? todayEntry.forecastMaxtemp.value :
-            proseTemp(flwDesc, "最高"));
+            (proseTemp(flwDesc, "最高") != null ? proseTemp(flwDesc, "最高") :
+              (om ? om.max : null)));
         var todayMin = homeMin != null ? homeMin :
           (todayEntry && todayEntry.forecastMintemp ? todayEntry.forecastMintemp.value :
-            proseTemp(flwDesc, "最低"));
+            (proseTemp(flwDesc, "最低") != null ? proseTemp(flwDesc, "最低") :
+              (om ? om.min : null)));
         $("wxHiLo").textContent = "↓" + (todayMin != null ? todayMin + "°C" : "—") +
           " ↑" + (todayMax != null ? todayMax + "°C" : "—");
         if (tmrEntry){
@@ -647,10 +651,12 @@
             String(tmrEntry.forecastWeather || "").split("。")[0];
           if (tmrCond) $("wxTmrCond").textContent = "聽日 · " + tmrCond;
         }
-        /* rain pill: PSR is a word grade, shown as-is (not a fake %) */
-        var psrEntry = todayEntry || tmrEntry;
-        if (psrEntry && psrEntry.PSR){
-          $("wxRain").textContent = (todayEntry ? "降雨 " : "明日降雨 ") + psrEntry.PSR;
+        /* rain pill: TODAY's probability % from Open-Meteo; fallback is
+           today's HKO PSR word grade only — never tomorrow's. */
+        if (om && om.rain != null){
+          $("wxRain").textContent = "降雨機率 " + om.rain + "%";
+        } else if (todayEntry && todayEntry.PSR){
+          $("wxRain").textContent = "今日降雨 " + todayEntry.PSR;
         }
         /* 6-day strip incl. today */
         var days = [];
@@ -668,8 +674,10 @@
         }
         $("wxStrip").innerHTML = days.map(function(d, i){
           var wk = String(d.week || "").replace("星期", "週");
-          var hi = d.forecastMaxtemp ? d.forecastMaxtemp.value + "°C" : "—";
-          var lo = d.forecastMintemp ? d.forecastMintemp.value + "°C" : "—";
+          var hi = d.forecastMaxtemp ? d.forecastMaxtemp.value + "°C" :
+            (i === 0 && todayMax != null ? todayMax + "°C" : "—");
+          var lo = d.forecastMintemp ? d.forecastMintemp.value + "°C" :
+            (i === 0 && todayMin != null ? todayMin + "°C" : "—");
           return '<div class="wx2-day' + (i === 0 ? " today" : "") + '">' +
             '<div class="wk">' + esc(wk) + '</div>' +
             '<div class="ic">' + wxIconSvg(d.ForecastIcon) + '</div>' +
@@ -691,8 +699,8 @@
           }
           var psrMap = {Low:"低", "Medium Low":"中低", Medium:"中",
             "Medium High":"中高", High:"高"};
-          if (f9d[0].PSR && psrMap[f9d[0].PSR])
-            $("wxRain").textContent = "降雨 " + psrMap[f9d[0].PSR];
+          if (!(om && om.rain != null) && f9d[0].PSR && psrMap[f9d[0].PSR])
+            $("wxRain").textContent = "今日降雨 " + psrMap[f9d[0].PSR];
           if (f9d[1]){
             var iconNum = String(f9d[1].ForecastIcon || "").match(/(\d+)/);
             var c2 = iconNum ? wxCondLabel(iconNum[1]) : "";
@@ -710,6 +718,11 @@
         }
         renderFnd(list);
       } else {
+        if (om){
+          $("wxHiLo").textContent = "↓" + (om.min != null ? om.min + "°C" : "—") +
+            " ↑" + (om.max != null ? om.max + "°C" : "—");
+          if (om.rain != null) $("wxRain").textContent = "降雨機率 " + om.rain + "%";
+        }
         showStatus($("fndStatus"), "9 日預報暫時攞唔到，請稍後再試。");
       }
       if (by.warnsum.ok){
