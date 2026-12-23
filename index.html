@@ -106,6 +106,40 @@
   .stat .k{font-size:12px;color:var(--sub);margin-top:2px}
   .wx-text{margin:16px 0 0;font-size:15px;line-height:1.75}
   .wx-text .lbl{font-weight:700;color:var(--amber)}
+  /* weather header v2 (screenshot layout, no location) */
+  .wx2-date{font-size:20px;font-weight:900;letter-spacing:.01em;display:flex;align-items:baseline;gap:10px}
+  .wx2-date .src-time{margin-left:auto;font-size:12px;font-weight:500;color:var(--sub);font-variant-numeric:tabular-nums}
+  .wx2-warn{display:flex;align-items:center;gap:7px;margin-top:7px;color:var(--sub);font-size:14px;font-weight:500;line-height:1.5}
+  .wx2-warn svg{flex:none}
+  .wx2-warn.active{color:var(--ink);font-weight:700}
+  .wx2-main{display:flex;align-items:center;gap:14px;margin-top:14px}
+  .wx2-icon{flex:none;width:72px;height:72px;color:var(--ink)}
+  .wx2-icon svg{width:100%;height:100%}
+  .wx2-temp{font-size:72px;line-height:.95;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+  .wx2-side{margin-left:auto;text-align:right;flex:none}
+  .wx2-hilo{font-size:23px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .wx2-tmr{margin-top:5px;color:var(--sub);font-size:15px;white-space:nowrap}
+  .wx2-pills{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--bg);
+    border-radius:999px;padding:10px 16px;margin-top:16px;font-size:15px;font-weight:500;
+    font-variant-numeric:tabular-nums}
+  .wx2-pill{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+  .wx2-pill svg{flex:none;color:var(--sub)}
+  .wx2-pill.wind{margin-left:auto}
+  .wx2-strip{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin-top:14px}
+  .wx2-day{background:var(--bg);border-radius:14px;padding:10px 2px 9px;text-align:center;min-width:0}
+  .wx2-day.today{background:var(--amber-soft)}
+  .wx2-day .wk{font-size:13px;color:var(--sub);font-weight:500;white-space:nowrap}
+  .wx2-day .ic{width:30px;height:30px;margin:6px auto 4px;color:var(--ink)}
+  .wx2-day .ic svg{width:100%;height:100%}
+  .wx2-day .hi{font-size:16px;font-weight:900;font-variant-numeric:tabular-nums}
+  .wx2-day .lo{font-size:14px;color:var(--sub);font-variant-numeric:tabular-nums}
+  @media(max-width:480px){
+    .wx2-date{font-size:18px}.wx2-icon{width:58px;height:58px}.wx2-temp{font-size:58px}
+    .wx2-hilo{font-size:19px}.wx2-tmr{font-size:13px}
+    .wx2-pills{font-size:13px;padding:9px 12px;gap:6px}
+    .wx2-strip{gap:5px}.wx2-day .hi{font-size:14px}.wx2-day .lo{font-size:12px}
+    .wx2-day .wk{font-size:12px}.wx2-day .ic{width:25px;height:25px}
+  }
   /* mark six */
   .ms-jackpot{font-size:15px;color:var(--sub)}
   .ms-amount{font-size:44px;font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums}
@@ -255,20 +289,22 @@
   <div class="grid">
     <!-- 天氣 -->
     <section class="card" aria-label="天氣">
-      <h2><span class="dot"></span>天氣<span class="src-time" id="wxTime"></span></h2>
-      <div class="wx-main">
-        <div class="temp" id="wxTemp">--<sup>°C</sup></div>
-        <div class="wx-cond">
-          <div class="cond" id="wxCond">載入中…</div>
-          <div class="place" id="wxPlace">香港天文台</div>
-          <span class="warn-ok" id="wxWarn" hidden></span>
+      <div class="wx2-date"><span id="wxDate">載入中…</span><span class="src-time" id="wxTime"></span></div>
+      <div class="wx2-warn" id="wxWarn"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 2.6v5.2c0 4.6-3 8-7 9.7-4-1.7-7-5.1-7-9.7V5.6z"/><path d="M9 11.6l2.1 2.1L15.4 9.4"/></svg><span id="wxWarnText">特別天氣警告：載入中…</span></div>
+      <div class="wx2-main">
+        <div class="wx2-icon" id="wxIcon" aria-hidden="true"></div>
+        <div class="wx2-temp" id="wxTemp">--°C</div>
+        <div class="wx2-side">
+          <div class="wx2-hilo" id="wxHiLo">↓— ↑—</div>
+          <div class="wx2-tmr" id="wxTmrCond">聽日 · —</div>
         </div>
       </div>
-      <div class="wx-stats">
-        <div class="stat"><div class="v" id="wxHum">—</div><div class="k">相對濕度</div></div>
-        <div class="stat"><div class="v" id="wxUv">—</div><div class="k" id="wxUvLabel">紫外線指數</div></div>
-        <div class="stat"><div class="v" id="wxTmr">—</div><div class="k" id="wxTmrLabel">明日</div></div>
+      <div class="wx2-pills">
+        <span class="wx2-pill"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5c3.2 4 5.5 7.2 5.5 10.3a5.5 5.5 0 1 1-11 0C6.5 10.7 8.8 7.5 12 3.5z"/></svg><span id="wxHum">—</span></span>
+        <span class="wx2-pill"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a8.5 8.5 0 0 1 8.5 8.5H3.5A8.5 8.5 0 0 1 12 3z"/><path d="M12 11.5V19a2.4 2.4 0 0 0 4.8 0"/></svg><span id="wxRain">降雨 —</span></span>
+        <span class="wx2-pill wind"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9.5a2.8 2.8 0 1 0-2.8-2.8"/><path d="M2.5 12.5h14.5a2.8 2.8 0 1 1-2.8 2.8"/><path d="M3 17h6"/></svg><span id="wxWind">—</span></span>
       </div>
+      <div class="wx2-strip" id="wxStrip" aria-label="六日預報"></div>
       <p class="wx-text" id="wxForecast" hidden></p>
       <p class="wx-text" id="wxOutlook" hidden></p>
       <div class="status-line" id="wxStatus"></div>
@@ -465,6 +501,7 @@
     $("dateLine").innerHTML = esc(p.year) + "年" + esc(p.month) + "月" + esc(p.day) +
       '日 <span class="dow">' + esc(p.weekday) + "</span>";
     $("wTime").textContent = p.month + "月" + p.day + "日（" + p.weekday + "）";
+    $("wxDate").textContent = p.year + "年" + p.month + "月" + p.day + "日 - " + p.weekday;
   }
 
   var lastOk = { weather: null, bus: null, marksix: null };
@@ -487,20 +524,64 @@
     var keep = sentences.filter(function(s){ return s.indexOf("吹") !== 0; });
     return (keep.length ? keep : sentences).join("，");
   }
+
+  /* HKO icon code -> inline SVG (no external icon dependency) */
+  function wxIconSvg(code){
+    var c = Number(code);
+    var sun = '<circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6M5.2 5.2l1.9 1.9M16.9 16.9l1.9 1.9M18.8 5.2l-1.9 1.9M7.1 16.9l-1.9 1.9"/>';
+    var cloud = '<path d="M7 18.5h10.2a4.3 4.3 0 0 0 .8-8.5A6 6 0 0 0 6.3 11 3.9 3.9 0 0 0 7 18.5z"/>';
+    var sunCloud = '<circle cx="8" cy="8" r="3.2"/><path d="M8 1.8v2M1.8 8h2M3.6 3.6l1.4 1.4M12.4 3.6L11 5"/><path d="M9.5 20h8.2a3.9 3.9 0 0 0 .7-7.7A5.4 5.4 0 0 0 7.9 13 3.5 3.5 0 0 0 9.5 20z"/>';
+    var rain = cloud + '<path d="M8.5 20.8l-.8 1.7M12.5 20.8l-.8 1.7M16.5 20.8l-.8 1.7"/>';
+    var storm = cloud + '<path d="M12.6 18.2l-2.4 3.4h2.2l-1.6 2.6"/>';
+    var fog = cloud + '<path d="M6 21h12M8 23.2h8"/>';
+    var thermo = '<path d="M10 4a2 2 0 0 1 4 0v9.3a4.5 4.5 0 1 1-4 0z"/><circle cx="12" cy="17.8" r="1.7" fill="currentColor" stroke="none"/><path d="M12 17.8V8"/>';
+    var body;
+    if ([50,70,77].indexOf(c) >= 0) body = sun;
+    else if ([51,52,71,72].indexOf(c) >= 0) body = sunCloud;
+    else if ([53,54,62,63,64,73,74].indexOf(c) >= 0) body = rain;
+    else if (c === 65) body = storm;
+    else if ([83,84,85].indexOf(c) >= 0) body = fog;
+    else if ([90,91,92,93].indexOf(c) >= 0) body = thermo;
+    else body = cloud;
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" ' +
+      'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + body + '</svg>';
+  }
+  function wxCondLabel(code){
+    var map = {50:"晴天",70:"大致天晴",77:"大致天晴",51:"間中有陽光",71:"間中有陽光",
+      52:"短暫陽光",72:"短暫陽光",53:"陽光驟雨",73:"陽光驟雨",54:"驟雨",74:"驟雨",
+      60:"多雲",61:"密雲",75:"大致多雲",76:"大致多雲",62:"微雨",63:"有雨",64:"大雨",
+      65:"雷暴",80:"大風",81:"乾燥",82:"潮濕",83:"有霧",84:"薄霧",85:"煙霞",
+      90:"酷熱",91:"和暖",92:"清涼",93:"寒冷"};
+    return map[Number(code)] || "";
+  }
+  function proseTemp(desc, kind){
+    var m = String(desc || "").match(new RegExp(kind + "氣溫約(\\d+(?:\\.\\d+)?)度"));
+    return m ? Number(m[1]) : null;
+  }
+  function parseWind(desc){
+    var m = String(desc || "").match(/吹(輕微|和緩|清勁|強|疾勁|烈)?([東南西北]+(?:至[東南西北]+)?)風/);
+    if (!m) return "";
+    return m[2] + "風" + (m[1] ? " · " + m[1] : "");
+  }
   function loadWeather(){
+    var homeJob = fetchJson("https://www.hko.gov.hk/wxinfo/json/one_json.xml").then(
+      function(d){ return d; }, function(){ return null; });
     var jobs = ["rhrread", "flw", "fnd", "warnsum"].map(function(dt){
       return fetchJson(HKO + dt).then(
         function(d){ return { dt: dt, ok: true, data: d }; },
         function(){ return { dt: dt, ok: false }; }
       );
     });
-    return Promise.all(jobs).then(function(results){
+    return Promise.all(jobs.concat([homeJob])).then(function(results){
+      var home = results[results.length - 1];
+      results = results.slice(0, results.length - 1);
       var by = {};
       results.forEach(function(r){ by[r.dt] = r; });
       var anyOk = results.some(function(r){ return r.ok; });
       if (!anyOk) throw new Error("weather unavailable");
 
       var cond = "";
+      var todayIcon = null, flwDesc = "";
       if (by.rhrread.ok){
         var r = by.rhrread.data;
         var temp = (r.temperature && r.temperature.data || []).filter(function(x){
@@ -509,25 +590,18 @@
         var hum = (r.humidity && r.humidity.data || []).filter(function(x){
           return x.place === "香港天文台";
         })[0];
-        if (temp) $("wxTemp").innerHTML = esc(temp.value) + "<sup>°C</sup>";
+        if (temp) $("wxTemp").textContent = temp.value + "°C";
         if (hum) $("wxHum").textContent = hum.value + "%";
-        var uv = r.uvindex && r.uvindex.data && r.uvindex.data[0];
-        if (uv){
-          $("wxUv").textContent = uv.value + (uv.desc ? " · " + uv.desc : "");
-          $("wxUvLabel").textContent = "紫外線指數（" + uv.place + "）";
-        } else {
-          $("wxUv").textContent = "—";
-          $("wxUvLabel").textContent = "紫外線指數";
-        }
-        if (r.updateTime){
-          $("wxPlace").textContent = "香港天文台 · " + fmtTime(new Date(r.updateTime)) + " 錄得";
-        }
+        todayIcon = (r.icon && r.icon[0] != null) ? r.icon[0] : null;
+        if (todayIcon != null) $("wxIcon").innerHTML = wxIconSvg(todayIcon);
         if (temp) $("wTemp").textContent = temp.value + "°C";
       }
       if (by.flw.ok){
         var f = by.flw.data;
         cond = shortCond(f.forecastDesc);
-        if (cond) $("wxCond").textContent = cond;
+        flwDesc = f.forecastDesc || "";
+        var windText = parseWind(flwDesc);
+        if (windText) $("wxWind").textContent = windText;
         if (f.forecastDesc){
           var period = (f.forecastPeriod || "").replace(/^本港地區/, "").replace(/天氣預測$/, "");
           $("wxForecast").innerHTML = '<span class="lbl">' + esc(period || "預測") + "：</span>" + esc(f.forecastDesc);
@@ -540,12 +614,69 @@
       }
       if (cond) $("wCond").textContent = cond;
       if (by.fnd.ok){
-        var tmr = by.fnd.data.weatherForecast && by.fnd.data.weatherForecast[0];
-        if (tmr && tmr.forecastMintemp && tmr.forecastMaxtemp){
-          $("wxTmr").textContent = tmr.forecastMintemp.value + "–" + tmr.forecastMaxtemp.value + "°C";
-          $("wxTmrLabel").textContent = "明日（" + (tmr.week || "") + "）";
+        var list = by.fnd.data.weatherForecast || [];
+        var todayYmd = hkYmd().replace(/-/g, "");
+        var tmrYmd = hkYmd(new Date(Date.now() + 86400000)).replace(/-/g, "");
+        var todayEntry = null, tmrEntry = null;
+        list.forEach(function(d){
+          if (String(d.forecastDate) === todayYmd) todayEntry = d;
+          if (String(d.forecastDate) === tmrYmd) tmrEntry = d;
+        });
+        if (!tmrEntry) tmrEntry = todayEntry ? list[1] : list[0];
+        /* today high/low: HKO homepage figures (dated today), then fnd
+           today entry, then local-forecast prose. Never fabricated. */
+        var homeMax = null, homeMin = null;
+        if (home && home.hko && String(home.hko.BulletinTime || "").indexOf(todayYmd) === 0){
+          if (home.hko.HomeMaxTemperature !== "" && home.hko.HomeMaxTemperature != null)
+            homeMax = Number(home.hko.HomeMaxTemperature);
+          if (home.hko.HomeMinTemperature !== "" && home.hko.HomeMinTemperature != null)
+            homeMin = Number(home.hko.HomeMinTemperature);
+          if (!isFinite(homeMax)) homeMax = null;
+          if (!isFinite(homeMin)) homeMin = null;
         }
-        renderFnd(by.fnd.data.weatherForecast || []);
+        var todayMax = homeMax != null ? homeMax :
+          (todayEntry && todayEntry.forecastMaxtemp ? todayEntry.forecastMaxtemp.value :
+            proseTemp(flwDesc, "最高"));
+        var todayMin = homeMin != null ? homeMin :
+          (todayEntry && todayEntry.forecastMintemp ? todayEntry.forecastMintemp.value :
+            proseTemp(flwDesc, "最低"));
+        $("wxHiLo").textContent = "↓" + (todayMin != null ? todayMin + "°C" : "—") +
+          " ↑" + (todayMax != null ? todayMax + "°C" : "—");
+        if (tmrEntry){
+          var tmrCond = wxCondLabel(tmrEntry.ForecastIcon) ||
+            String(tmrEntry.forecastWeather || "").split("。")[0];
+          if (tmrCond) $("wxTmrCond").textContent = "聽日 · " + tmrCond;
+        }
+        /* rain pill: PSR is a word grade, shown as-is (not a fake %) */
+        var psrEntry = todayEntry || tmrEntry;
+        if (psrEntry && psrEntry.PSR){
+          $("wxRain").textContent = (todayEntry ? "降雨 " : "明日降雨 ") + psrEntry.PSR;
+        }
+        /* 6-day strip incl. today */
+        var days = [];
+        if (todayEntry){
+          days = list.slice(list.indexOf(todayEntry), list.indexOf(todayEntry) + 6);
+        } else {
+          var wkNames = ["週日","週一","週二","週三","週四","週五","週六"];
+          var hkDow = new Intl.DateTimeFormat("en-US", {timeZone: HKT, weekday: "short"}).format(new Date());
+          var dowIdx = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(hkDow);
+          days = [{
+            week: wkNames[dowIdx] || "今日", ForecastIcon: todayIcon,
+            forecastMaxtemp: todayMax != null ? {value: todayMax} : null,
+            forecastMintemp: todayMin != null ? {value: todayMin} : null
+          }].concat(list.slice(0, 5));
+        }
+        $("wxStrip").innerHTML = days.map(function(d, i){
+          var wk = String(d.week || "").replace("星期", "週");
+          var hi = d.forecastMaxtemp ? d.forecastMaxtemp.value + "°C" : "—";
+          var lo = d.forecastMintemp ? d.forecastMintemp.value + "°C" : "—";
+          return '<div class="wx2-day' + (i === 0 ? " today" : "") + '">' +
+            '<div class="wk">' + esc(wk) + '</div>' +
+            '<div class="ic">' + wxIconSvg(d.ForecastIcon) + '</div>' +
+            '<div class="hi">' + esc(hi) + '</div>' +
+            '<div class="lo">' + esc(lo) + '</div></div>';
+        }).join("");
+        renderFnd(list);
       } else {
         showStatus($("fndStatus"), "9 日預報暫時攞唔到，請稍後再試。");
       }
@@ -555,13 +686,12 @@
           return w && w.name ? w.name : "";
         }).filter(Boolean);
         var warnEl = $("wxWarn");
-        warnEl.hidden = false;
         if (names.length){
-          warnEl.className = "warn-active";
-          warnEl.textContent = "⚠ " + names.join("、") + "生效";
+          warnEl.className = "wx2-warn active";
+          $("wxWarnText").textContent = "特別天氣警告：" + names.join("、") + "生效";
         } else {
-          warnEl.className = "warn-ok";
-          warnEl.textContent = "現時無天氣警告生效";
+          warnEl.className = "wx2-warn";
+          $("wxWarnText").textContent = "特別天氣警告：暫無";
         }
       }
       lastOk.weather = new Date();
@@ -574,7 +704,7 @@
       showStatus($("wxStatus"), "天氣資料暫時攞唔到。" +
         (lastOk.weather ? "最後成功更新：" + fmtTime(lastOk.weather) + "。" : "請稍後再試。"));
       if (!lastOk.weather){
-        $("wxCond").textContent = "暫時攞唔到天氣資料";
+        $("wxWarnText").textContent = "特別天氣警告：暫時攞唔到天氣資料";
         $("wCond").textContent = "天氣資料暫時攞唔到";
       }
     });
