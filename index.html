@@ -427,7 +427,7 @@
   </div>
 
   <footer>
-    資料來源：天氣 — 香港天文台開放數據，<a href="https://my.weather.gov.hk/tc/wxinfo/currwx/fnd.htm?tablenote=true" target="_blank" rel="noopener">九天天氣預報</a>，今日高低溫同降雨機率 — Open-Meteo；
+    資料來源：天氣 — 香港天文台開放數據，<a href="https://my.weather.gov.hk/tc/wxinfo/currwx/fnd.htm?tablenote=true" target="_blank" rel="noopener">九天天氣預報</a>，今日高低溫 — 香港天文台，降雨機率 — Open-Meteo；
     巴士 — 九巴、城巴開放數據，<a href="https://www.citybus.com.hk/en/uploadedFiles/app_guide/tc.html" target="_blank" rel="noopener">城巴 App 即時抵站查詢</a>；
     港鐵 — 港鐵即時列車資料；隧道行車時間 — 運輸署開放數據；
     公眾假期 — 政府 1823；
@@ -562,9 +562,20 @@
   function loadWeather(){
     var homeJob = fetchJson("https://www.hko.gov.hk/wxinfo/json/one_json.xml").then(
       function(d){ return d; }, function(){ return null; });
-    /* Open-Meteo (CORS-open) supplies today's high/low + rain probability
-       when the HKO homepage JSON is blocked by CORS on this origin.
-       Generic Hong Kong coordinates; no location label is shown. */
+    /* Today's HKO high/low: the HKO homepage JSON blocks cross-origin
+       browser reads, so a scheduled GitHub Actions job syncs it into
+       same-origin weather-today.json. Prefer that (dated today HKT);
+       Open-Meteo is only the fallback for high/low, and supplies the
+       rain probability % (HKO publishes no %). No location label shown. */
+    var syncedJob = fetchJson("weather-today.json?v=" + hkYmd() + "-" +
+      new Intl.DateTimeFormat("en-GB", {timeZone: HKT, hour: "2-digit", hour12: false}).format(new Date())
+    ).then(function(d){
+        if (!d || d.date !== hkYmd()) return null;
+        function n(v){ return (v == null || v === "" || !isFinite(Number(v))) ? null : Number(v); }
+        var mx = n(d.max), mn = n(d.min);
+        if (mx == null && mn == null) return null;
+        return { max: mx, min: mn };
+      }, function(){ return null; });
     var omJob = fetchJson("https://api.open-meteo.com/v1/forecast?latitude=22.32&longitude=114.17" +
       "&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max" +
       "&timezone=Asia%2FHong_Kong&forecast_days=2").then(function(d){
@@ -582,10 +593,11 @@
         function(){ return { dt: dt, ok: false }; }
       );
     });
-    return Promise.all(jobs.concat([homeJob, omJob])).then(function(results){
-      var om = results[results.length - 1];
-      var home = results[results.length - 2];
-      results = results.slice(0, results.length - 2);
+    return Promise.all(jobs.concat([homeJob, omJob, syncedJob])).then(function(results){
+      var synced = results[results.length - 1];
+      var om = results[results.length - 2];
+      var home = results[results.length - 3];
+      results = results.slice(0, results.length - 3);
       var by = {};
       results.forEach(function(r){ by[r.dt] = r; });
       var anyOk = results.some(function(r){ return r.ok; });
@@ -636,14 +648,16 @@
           if (!isFinite(homeMax)) homeMax = null;
           if (!isFinite(homeMin)) homeMin = null;
         }
-        var todayMax = homeMax != null ? homeMax :
+        var todayMax = (synced && synced.max != null) ? synced.max :
+          (homeMax != null ? homeMax :
           (todayEntry && todayEntry.forecastMaxtemp ? todayEntry.forecastMaxtemp.value :
             (proseTemp(flwDesc, "最高") != null ? proseTemp(flwDesc, "最高") :
-              (om ? om.max : null)));
-        var todayMin = homeMin != null ? homeMin :
+              (om ? om.max : null))));
+        var todayMin = (synced && synced.min != null) ? synced.min :
+          (homeMin != null ? homeMin :
           (todayEntry && todayEntry.forecastMintemp ? todayEntry.forecastMintemp.value :
             (proseTemp(flwDesc, "最低") != null ? proseTemp(flwDesc, "最低") :
-              (om ? om.min : null)));
+              (om ? om.min : null))));
         $("wxHiLo").textContent = "↓" + (todayMin != null ? todayMin + "°C" : "—") +
           " ↑" + (todayMax != null ? todayMax + "°C" : "—");
         if (tmrEntry){
@@ -674,10 +688,10 @@
         }
         $("wxStrip").innerHTML = days.map(function(d, i){
           var wk = String(d.week || "").replace("星期", "週");
-          var hi = d.forecastMaxtemp ? d.forecastMaxtemp.value + "°C" :
-            (i === 0 && todayMax != null ? todayMax + "°C" : "—");
-          var lo = d.forecastMintemp ? d.forecastMintemp.value + "°C" :
-            (i === 0 && todayMin != null ? todayMin + "°C" : "—");
+          var hi = (i === 0 && todayMax != null) ? todayMax + "°C" :
+            (d.forecastMaxtemp ? d.forecastMaxtemp.value + "°C" : "—");
+          var lo = (i === 0 && todayMin != null) ? todayMin + "°C" :
+            (d.forecastMintemp ? d.forecastMintemp.value + "°C" : "—");
           return '<div class="wx2-day' + (i === 0 ? " today" : "") + '">' +
             '<div class="wk">' + esc(wk) + '</div>' +
             '<div class="ic">' + wxIconSvg(d.ForecastIcon) + '</div>' +
@@ -718,11 +732,13 @@
         }
         renderFnd(list);
       } else {
-        if (om){
-          $("wxHiLo").textContent = "↓" + (om.min != null ? om.min + "°C" : "—") +
-            " ↑" + (om.max != null ? om.max + "°C" : "—");
-          if (om.rain != null) $("wxRain").textContent = "降雨機率 " + om.rain + "%";
+        var fbMax = (synced && synced.max != null) ? synced.max : (om ? om.max : null);
+        var fbMin = (synced && synced.min != null) ? synced.min : (om ? om.min : null);
+        if (fbMax != null || fbMin != null){
+          $("wxHiLo").textContent = "↓" + (fbMin != null ? fbMin + "°C" : "—") +
+            " ↑" + (fbMax != null ? fbMax + "°C" : "—");
         }
+        if (om && om.rain != null) $("wxRain").textContent = "降雨機率 " + om.rain + "%";
         showStatus($("fndStatus"), "9 日預報暫時攞唔到，請稍後再試。");
       }
       if (by.warnsum.ok){
