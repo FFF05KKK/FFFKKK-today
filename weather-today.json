@@ -1,10 +1,10 @@
 {
   "date": "2026-12-24",
-  "max": 23,
-  "min": 19,
+  "max": 24,
+  "min": 20,
   "psr": "Low",
   "wind": "East to northeast force 2 to 3.",
   "source": "Hong Kong Observatory homepage figures",
-  "bulletinTime": "202612240720",
-  "fetchedAt": "2026-12-24T07:29:59+08:00"
+  "bulletinTime": "202612240750",
+  "fetchedAt": "2026-12-24T08:07:21+08:00"
 }
