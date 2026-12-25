@@ -3,8 +3,8 @@
   "max": 22,
   "min": 14,
   "psr": "Low",
-  "wind": "North force 4 to 5, occasionally force 6 offshore later, up to force 7 on high ground.",
+  "wind": "North force 4 to 5, occasionally force 6 offshore, up to force 7 on high ground.",
   "source": "Hong Kong Observatory homepage figures",
-  "bulletinTime": "202612250700",
-  "fetchedAt": "2026-12-25T07:11:27+08:00"
+  "bulletinTime": "202612250750",
+  "fetchedAt": "2026-12-25T08:00:27+08:00"
 }
