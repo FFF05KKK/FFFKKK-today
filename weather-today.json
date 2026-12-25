@@ -1,10 +1,10 @@
 {
-  "date": "2026-12-25",
-  "max": 22,
-  "min": 14,
-  "psr": null,
-  "wind": null,
+  "date": "2026-12-26",
+  "max": 14,
+  "min": 11,
+  "psr": "Low",
+  "wind": "North force 5, force 6 to 7 offshore, up to force 8 on high ground.",
   "source": "Hong Kong Observatory homepage figures",
-  "bulletinTime": "202612252320",
-  "fetchedAt": "2026-12-25T23:37:13+08:00"
+  "bulletinTime": "202612260020",
+  "fetchedAt": "2026-12-26T00:37:56+08:00"
 }
