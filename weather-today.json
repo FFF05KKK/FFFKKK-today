@@ -2,9 +2,9 @@
   "date": "2026-12-28",
   "max": 17,
   "min": 12,
-  "psr": "Low",
-  "wind": "Northeast force 4.",
+  "psr": null,
+  "wind": null,
   "source": "Hong Kong Observatory homepage figures",
-  "bulletinTime": "202612281110",
-  "fetchedAt": "2026-12-28T11:18:22+08:00"
+  "bulletinTime": "202612281220",
+  "fetchedAt": "2026-12-28T12:35:04+08:00"
 }
