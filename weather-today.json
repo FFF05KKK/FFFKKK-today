@@ -3,8 +3,8 @@
   "max": 18,
   "min": 13,
   "psr": "Low",
-  "wind": "North to northeast force 4, occasionally force 5 at first.",
+  "wind": "North to northeast force 4.",
   "source": "Hong Kong Observatory homepage figures",
-  "bulletinTime": "202701030410",
-  "fetchedAt": "2027-01-03T04:26:31+08:00"
+  "bulletinTime": "202701030450",
+  "fetchedAt": "2027-01-03T05:01:49+08:00"
 }
