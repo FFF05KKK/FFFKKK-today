@@ -1,10 +1,10 @@
 {
-  "date": "2027-01-02",
-  "max": 19,
-  "min": 14,
-  "psr": null,
-  "wind": null,
+  "date": "2027-01-03",
+  "max": 18,
+  "min": 13,
+  "psr": "Low",
+  "wind": "North to northeast force 4, occasionally force 5 at first.",
   "source": "Hong Kong Observatory homepage figures",
-  "bulletinTime": "202701022340",
-  "fetchedAt": "2027-01-02T23:59:09+08:00"
+  "bulletinTime": "202701030020",
+  "fetchedAt": "2027-01-03T00:36:52+08:00"
 }
